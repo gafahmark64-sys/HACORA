@@ -41,9 +41,7 @@ header {
   font-weight:bold;
   letter-spacing:3px;
 }
-button,select,input {
-  font:inherit;
-}
+button,select,input {font:inherit}
 button {
   cursor:pointer;
   border:0;
@@ -55,10 +53,7 @@ button {
   background:linear-gradient(135deg,var(--gold2),var(--gold));
   color:#29180F;
 }
-.orange-btn {
-  background:var(--orange);
-  color:white;
-}
+.orange-btn {background:var(--orange);color:white}
 .outline-btn {
   background:transparent;
   border:1px solid var(--gold);
@@ -200,7 +195,6 @@ footer {
   border-top:1px solid var(--gold);
   font-size:13px;
 }
-.hidden {display:none}
 </style>
 </head>
 
@@ -305,9 +299,7 @@ footer {
 
   <div class="panel">
     <h3>AI Operations Centre</h3>
-    <p class="small">
-      Run a basic demonstration check of the storefront.
-    </p>
+    <p class="small">Run a basic demonstration check of the storefront.</p>
     <button class="gold-btn" onclick="runStoreCheck()">
       Run Store Check
     </button>
@@ -318,9 +310,7 @@ footer {
 
   <div class="panel">
     <h3>Product Verification Desk</h3>
-    <p class="small">
-      Before publishing a real product, verify:
-    </p>
+    <p class="small">Before publishing a real product, verify:</p>
     <ul class="small">
       <li>Supplier identity and product listing.</li>
       <li>Exact product model and variation.</li>
@@ -419,9 +409,44 @@ const products = [
   }
 ];
 
-let cart = [];
+/* Load the saved basket safely */
+function loadSavedCart() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("hacora_cart_v1") || "[]"
+    );
+
+    if (!Array.isArray(saved)) return [];
+
+    return saved.filter(item =>
+      products.some(product => product.id === item.id) &&
+      Number.isInteger(item.quantity) &&
+      item.quantity > 0
+    ).map(item => {
+      const product = products.find(p => p.id === item.id);
+      return {...product, quantity:item.quantity};
+    });
+
+  } catch (error) {
+    console.warn("Could not load saved basket:", error);
+    return [];
+  }
+}
+
+let cart = loadSavedCart();
 let category = "All";
 let checks = 0;
+
+function saveCart() {
+  try {
+    localStorage.setItem(
+      "hacora_cart_v1",
+      JSON.stringify(cart)
+    );
+  } catch (error) {
+    console.warn("Could not save basket:", error);
+  }
+}
 
 function renderProducts() {
   const query = document.getElementById("searchInput")
@@ -458,14 +483,18 @@ function renderProducts() {
 
 function setCategory(value,button) {
   category = value;
+
   document.querySelectorAll(".filters button")
     .forEach(b => b.classList.remove("active"));
+
   button.classList.add("active");
   renderProducts();
 }
 
 function addToCart(id) {
   const product = products.find(p => p.id === id);
+  if (!product) return;
+
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
@@ -482,18 +511,24 @@ function changeQuantity(id,amount) {
   if (!item) return;
 
   item.quantity += amount;
+
   if (item.quantity <= 0) {
     cart = cart.filter(p => p.id !== id);
   }
+
   updateCart();
 }
 
 function updateCart() {
+  /* Save every basket update */
+  saveCart();
+
   const count = cart.reduce((sum,p) => sum + p.quantity,0);
   const total = cart.reduce((sum,p) =>
     sum + p.price * p.quantity,0);
 
   document.getElementById("basketCount").textContent = count;
+
   document.getElementById("subtotal").textContent =
     "GH₵" + total.toFixed(2);
 
@@ -542,6 +577,7 @@ function runStoreCheck() {
     Demo catalogue: ${totalProducts} products.<br>
     Basket quantity: ${basketCount}.<br>
     Shopping calculations: Working.<br>
+    Basket saving: Browser storage enabled.<br>
     Supplier connection: Not connected.<br>
     Live payment verification: Not connected.<br>
     Live shipping: Not connected.<br><br>
@@ -550,6 +586,7 @@ function runStoreCheck() {
   `;
 }
 
+/* Display products and restore the saved basket */
 renderProducts();
 updateCart();
 </script>
