@@ -4,794 +4,510 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#704525">
-<meta name="description" content="HACORA — discover useful finds for everyday life.">
+<meta name="theme-color" content="#3B2418">
 <title>HACORA | Shop with Confidence</title>
-
 <style>
 :root {
-  --white: #fffaf2;
-  --ink: #332318;
-  --muted: #806b58;
-  --gold: #b58a3b;
-  --darkgold: #704525;
-  --champagne: #d5b16a;
-  --cream: #f6efe5;
-  --line: #e7d8c4;
-  --deep: #3b2418;
+  --brown:#3B2418;
+  --brown2:#51301E;
+  --orange:#B85C2B;
+  --orange2:#D4773D;
+  --gold:#C6A15B;
+  --champagne:#E4C98D;
+  --ivory:#FFF3DE;
+  --muted:#D0BDA5;
+  --line:rgba(228,201,141,.25);
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--brown);
+  color:var(--ivory);
+  font-family:Arial,Helvetica,sans-serif;
 }
-
-body {
-  margin: 0;
-  background: var(--white);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+  text-align:center;
+  padding:10px;
+  background:var(--orange);
+  color:white;
+  font-size:12px;
+  letter-spacing:1px;
 }
-
-button, input {
-  font: inherit;
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:18px 5%;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:rgba(59,36,24,.97);
+  z-index:5;
 }
-
-button {
-  cursor: pointer;
+.logo{
+  color:var(--champagne);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
 }
-
-.announcement {
-  text-align: center;
-  background: var(--deep);
-  color: var(--champagne);
-  padding: 11px;
-  font-size: 12px;
-  letter-spacing: 1px;
+.logo small{
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-top:3px;
 }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: #fffaf2ed;
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(10px);
+.bag-button,.gold-button{
+  border:0;
+  border-radius:7px;
+  background:linear-gradient(135deg,#E4C98D,#B58A3B);
+  color:#382315;
+  padding:12px 17px;
+  font-weight:bold;
 }
-
-nav {
-  max-width: 1100px;
-  margin: auto;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.hero{
+  padding:65px 7%;
+  background:
+    radial-gradient(circle at 85% 25%,rgba(184,92,43,.4),transparent 35%),
+    linear-gradient(120deg,#3B2418,#704525);
+  text-align:center;
 }
-
-.brand {
-  font: bold 29px Georgia, serif;
-  letter-spacing: 3px;
-  color: var(--darkgold);
-  text-decoration: none;
+.hero h1{
+  color:var(--champagne);
+  font-size:clamp(34px,7vw,58px);
+  margin:0 0 15px;
 }
-
-.brand small {
-  display: block;
-  font: 9px Arial, sans-serif;
-  letter-spacing: 2px;
-  color: var(--muted);
-  margin-top: 3px;
+.hero p{
+  color:var(--ivory);
+  max-width:550px;
+  margin:0 auto 25px;
+  line-height:1.7;
 }
-
-.cartbtn {
-  border: 1px solid var(--champagne);
-  border-radius: 25px;
-  background: var(--deep);
-  padding: 11px 16px;
-  color: white;
+.section{
+  padding:35px 5%;
+  max-width:1200px;
+  margin:auto;
 }
-
-.count {
-  background: var(--gold);
-  color: white;
-  border-radius: 50%;
-  padding: 3px 7px;
-  margin-left: 4px;
+.section h2{
+  color:var(--champagne);
+  text-align:center;
+  margin:0 0 24px;
 }
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 0 20px 55px;
+.search{
+  display:block;
+  width:100%;
+  max-width:520px;
+  margin:0 auto 20px;
+  padding:14px;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  background:#FFF3DE;
+  color:#302015;
 }
-
-.hero {
-  margin: 26px 0 34px;
-  padding: 58px 22px;
-  text-align: center;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(125deg, #fffaf2, #ead9b9);
+.categories{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:28px;
 }
-
-.eyebrow, .tag {
-  color: var(--darkgold);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.category{
+  padding:10px 17px;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  background:transparent;
+  color:var(--ivory);
 }
-
-h1 {
-  font: 500 clamp(34px, 7vw, 56px)/1.1 Georgia, serif;
-  margin: 14px 0;
+.category.active,.category:hover{
+  background:var(--orange);
+  border-color:var(--orange);
 }
-
-h1 span {
-  color: var(--darkgold);
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:19px;
 }
-
-.hero p {
-  max-width: 520px;
-  margin: 0 auto 22px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
+.product{
+  overflow:hidden;
+  border:1px solid rgba(228,201,141,.3);
+  border-radius:12px;
+  background:var(--orange);
 }
-
-.primary {
-  display: inline-block;
-  background: var(--gold);
-  color: white;
-  text-decoration: none;
-  padding: 13px 23px;
-  border-radius: 25px;
-  font-weight: bold;
+.product-art{
+  height:155px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(145deg,#D4773D,#8E421F);
+  font-size:65px;
 }
-
-.primary:hover, .add:hover {
-  background: var(--darkgold);
-  color: white;
+.product-info{padding:17px}
+.product-info h3{margin:0 0 9px;color:#FFF3DE}
+.product-info p{
+  margin:0 0 14px;
+  color:#FFE6CE;
+  font-size:13px;
+  line-height:1.5;
 }
-
-h2 {
-  font: 500 27px Georgia, serif;
-  margin: 0;
+.price{
+  display:block;
+  color:#FFF0C9;
+  font-weight:bold;
+  font-size:19px;
+  margin-bottom:13px;
 }
-
-.sub {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 7px 0 18px;
+.add-button{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:7px;
+  background:linear-gradient(135deg,#E4C98D,#C6A15B);
+  color:#382315;
+  font-weight:bold;
 }
-
-.search {
-  width: 100%;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 25px;
-  outline: none;
-  margin: 5px 0 14px;
-  background: white;
+.add-button:hover,.gold-button:hover{filter:brightness(1.08)}
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
 }
-
-.search:focus {
-  border-color: var(--gold);
+.notice{
+  margin:25px auto 0;
+  max-width:700px;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
 }
-
-.categories {
-  display: flex;
-  gap: 9px;
-  overflow: auto;
-  padding-bottom: 12px;
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 5%;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
 }
-
-.chip {
-  white-space: nowrap;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 9px 14px;
-  background: white;
-  color: var(--muted);
-  font-size: 12px;
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:10;
 }
-
-.chip.active {
-  background: var(--deep);
-  border-color: var(--gold);
-  color: white;
+.overlay.show{display:block}
+.drawer{
+  position:absolute;
+  right:0;
+  top:0;
+  height:100%;
+  width:min(420px,92%);
+  overflow:auto;
+  padding:23px;
+  background:#4A2C1C;
+  border-left:2px solid var(--gold);
 }
-
-.notice {
-  background: var(--cream);
-  border: 1px solid var(--champagne);
-  border-radius: 12px;
-  padding: 12px 14px;
-  color: var(--darkgold);
-  font-size: 12px;
-  line-height: 1.55;
-  margin: 8px 0 20px;
+.drawer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+.drawer h2{color:var(--champagne)}
+.close{
+  background:transparent;
+  color:var(--ivory);
+  border:1px solid var(--gold);
+  border-radius:6px;
+  padding:8px 12px;
 }
-
-.product {
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  overflow: hidden;
-  background: white;
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
 }
-
-.art {
-  min-height: 145px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, #f6efe5, #e5d1ad);
-  font-size: 48px;
+.cart-item small{color:var(--muted)}
+.remove{
+  border:0;
+  background:transparent;
+  color:#FFC19D;
+  padding:5px;
 }
-
-.info {
-  padding: 14px;
+.total{
+  display:flex;
+  justify-content:space-between;
+  margin:22px 0;
+  color:var(--champagne);
+  font-size:20px;
+  font-weight:bold;
 }
-
-.tag {
-  font-size: 10px;
-  letter-spacing: 1px;
+.shipping-note{
+  padding:12px;
+  background:rgba(198,161,91,.12);
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
 }
-
-.product h3 {
-  font: 500 17px Georgia, serif;
-  margin: 8px 0;
-}
-
-.product p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.5;
-  margin: 0 0 12px;
-}
-
-.price {
-  color: var(--darkgold);
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.add {
-  width: 100%;
-  padding: 10px;
-  margin-top: 12px;
-  border: 1px solid var(--champagne);
-  background: var(--deep);
-  color: white;
-  border-radius: 22px;
-  font-weight: bold;
-  font-size: 12px;
-}
-
-.empty {
-  grid-column: 1/-1;
-  text-align: center;
-  padding: 30px;
-  border: 1px dashed var(--champagne);
-  border-radius: 12px;
-  color: var(--muted);
-}
-
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 42px 0;
-}
-
-.benefit {
-  text-align: center;
-  background: var(--cream);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px 12px;
-}
-
-.benefit b {
-  display: block;
-  color: var(--darkgold);
-  font: 17px Georgia, serif;
-  margin-bottom: 7px;
-}
-
-.benefit span {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  background: var(--deep);
-  padding: 30px 15px;
-  color: #ead9b4;
-  font-size: 12px;
-}
-
-footer strong {
-  display: block;
-  color: var(--champagne);
-  font: bold 25px Georgia, serif;
-  letter-spacing: 3px;
-  margin-bottom: 8px;
-}
-
-.overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #1e191199;
-  z-index: 10;
-}
-
-.overlay.open {
-  display: block;
-}
-
-.drawer {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-  width: min(390px, 92vw);
-  background: var(--white);
-  padding: 22px;
-  overflow: auto;
-}
-
-.drawerhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 15px;
-}
-
-.close {
-  border: 0;
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  background: var(--cream);
-  color: var(--deep);
-}
-
-.cartrow {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-}
-
-.cartrow small {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.remove {
-  border: 0;
-  background: none;
-  color: #9b4f30;
-  font-size: 12px;
-}
-
-.total {
-  display: flex;
-  justify-content: space-between;
-  font-weight: bold;
-  color: var(--darkgold);
-  padding: 18px 0;
-}
-
-.warning {
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted);
-  background: var(--cream);
-  padding: 12px;
-  border-radius: 10px;
-}
-
-@media(max-width:700px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
-  }
-
-  .art {
-    min-height: 120px;
-  }
-
-  .info {
-    padding: 11px;
-  }
-
-  .product h3 {
-    font-size: 15px;
-  }
-
-  .benefits {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 42px 17px;
-  }
-}
-
-@media(max-width:370px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+@media(max-width:480px){
+  header{padding:14px 4%}
+  .logo{font-size:21px}
+  .hero{padding:48px 6%}
+  .section{padding:30px 4%}
 }
 </style>
 </head>
-
 <body>
 
-<div class="announcement">
-  DISCOVER MORE • SHOP WITH CONFIDENCE
-</div>
+<div class="topbar">WELCOME TO HACORA • SHOP WITH CONFIDENCE</div>
 
 <header>
-  <nav>
-    <a class="brand" href="#">
-      HACORA
-      <small>SHOP WITH CONFIDENCE</small>
-    </a>
-
-    <button class="cartbtn" id="openCart">
-      Bag <span class="count" id="count">0</span>
-    </button>
-  </nav>
+  <div class="logo">HACORA
+    <small>WHERE SMART SHOPPING BEGINS</small>
+  </div>
+  <button class="bag-button" onclick="openBag()">
+    Bag (<span id="bagCount">0</span>)
+  </button>
 </header>
 
-<main>
-
 <section class="hero">
-  <div class="eyebrow">Welcome to HACORA</div>
-
-  <h1>
-    Discover more.<br>
-    <span>Choose with confidence.</span>
-  </h1>
-
-  <p>
-    Explore a growing collection of useful finds
-    for everyday life. We're building a simpler,
-    clearer way to shop.
-  </p>
-
-  <a class="primary" href="#products">
-    Explore the collection
-  </a>
+  <h1>Discover More.</h1>
+  <p>Explore useful finds, everyday essentials and products selected to make shopping simple.</p>
+  <button class="gold-button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+    Explore Products
+  </button>
 </section>
 
-<section id="products">
+<main class="section" id="shop">
+  <h2>Explore Our Collection</h2>
 
-  <h2>Explore the collection</h2>
-  <p class="sub">Browse the sample catalogue.</p>
-
-  <input
-    class="search"
-    id="search"
-    type="search"
+  <input class="search" id="search" type="search"
     placeholder="Search products..."
-    aria-label="Search products"
-  >
+    oninput="renderProducts()">
 
-  <div class="categories" id="categories">
-    <button class="chip active" data-cat="All">All</button>
-    <button class="chip" data-cat="Home">Home</button>
-    <button class="chip" data-cat="Technology">Technology</button>
-    <button class="chip" data-cat="Lifestyle">Lifestyle</button>
+  <div class="categories">
+    <button class="category active" onclick="setCategory('All',this)">All</button>
+    <button class="category" onclick="setCategory('Home',this)">Home</button>
+    <button class="category" onclick="setCategory('Technology',this)">Technology</button>
+    <button class="category" onclick="setCategory('Lifestyle',this)">Lifestyle</button>
   </div>
+
+  <div class="products" id="products"></div>
 
   <div class="notice">
-    <b>Preview catalogue:</b>
-    These are sample products for testing, not verified supplier listings.
-    Prices, stock and delivery are not live. HACORA will only label
-    delivery as included after the supplier cost and destination
-    have been checked.
+    Product prices shown are demonstration listings and are not yet connected to live supplier prices. Shipping, taxes and delivery estimates must be confirmed before checkout.
   </div>
-
-  <div class="grid" id="grid"></div>
-
-</section>
-
-<section class="benefits">
-
-  <div class="benefit">
-    <b>Clear pricing</b>
-    <span>
-      We aim to show product and delivery costs clearly before an order.
-    </span>
-  </div>
-
-  <div class="benefit">
-    <b>Careful selection</b>
-    <span>
-      Products will be checked before joining the live store.
-    </span>
-  </div>
-
-  <div class="benefit">
-    <b>Customer first</b>
-    <span>
-      Useful information and clear expectations come first.
-    </span>
-  </div>
-
-</section>
-
 </main>
 
 <footer>
-  <strong>HACORA</strong>
-  Metallic gold • Rich brown
-  <br><br>
-  © <span id="year"></span> HACORA. Store preview.
+  <strong style="color:#E4C98D;letter-spacing:2px">HACORA</strong><br>
+  Shop with confidence. Discover with ease.<br>
+  Deep brown • Burnt orange • Metallic gold
 </footer>
 
-<div
-  class="overlay"
-  id="overlay"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="bagTitle"
->
-  <aside class="drawer">
-
-    <div class="drawerhead">
-      <h2 id="bagTitle">Your shopping bag</h2>
-      <button class="close" id="closeCart" aria-label="Close bag">
-        ✕
-      </button>
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2>Your Shopping Bag</h2>
+      <button class="close" onclick="closeBag()">Close</button>
     </div>
 
-    <div id="items"></div>
+    <div id="cartItems"></div>
 
     <div class="total">
-      <span>Sample total</span>
-      <span id="total">GH₵0.00</span>
+      <span>Subtotal</span>
+      <span id="cartTotal">GH₵0.00</span>
     </div>
 
-    <p class="warning">
-      Demonstration cart only. Checkout, payments, supplier ordering
-      and delivery estimates are not active. No real order can be
-      placed from this preview.
-    </p>
-
-  </aside>
+    <div class="shipping-note">
+      Shipping cost is not yet included. The final delivery charge must be confirmed for the customer's destination and selected supplier before payment.
+    </div>
+  </div>
 </div>
 
 <script>
-"use strict";
-
 const products = [
   {
-    id: 1,
-    name: "Everyday Desk Organiser",
-    cat: "Home",
-    desc: "A tidy-home and workspace sample listing.",
-    price: 85,
-    icon: "🗂️"
+    id:1,
+    name:"Everyday Desk Organiser",
+    price:85,
+    category:"Home",
+    icon:"🗂️",
+    description:"A practical organiser for a tidy workspace."
   },
   {
-    id: 2,
-    name: "Compact LED Desk Light",
-    cat: "Technology",
-    desc: "A practical lighting sample listing.",
-    price: 120,
-    icon: "💡"
+    id:2,
+    name:"Compact LED Desk Light",
+    price:120,
+    category:"Technology",
+    icon:"💡",
+    description:"A compact lighting option for your desk."
   },
   {
-    id: 3,
-    name: "Reusable Travel Bottle",
-    cat: "Lifestyle",
-    desc: "A simple everyday carry sample listing.",
-    price: 65,
-    icon: "🥤"
+    id:3,
+    name:"Reusable Travel Bottle",
+    price:65,
+    category:"Lifestyle",
+    icon:"🧴",
+    description:"A reusable bottle for everyday travel."
   },
   {
-    id: 4,
-    name: "Wireless Charging Stand",
-    cat: "Technology",
-    desc: "A phone accessory sample listing.",
-    price: 145,
-    icon: "📱"
+    id:4,
+    name:"Wireless Charging Stand",
+    price:145,
+    category:"Technology",
+    icon:"📱",
+    description:"A convenient charging stand for compatible devices."
   },
   {
-    id: 5,
-    name: "Minimal Storage Basket",
-    cat: "Home",
-    desc: "A home organisation sample listing.",
-    price: 95,
-    icon: "🧺"
+    id:5,
+    name:"Minimal Storage Basket",
+    price:95,
+    category:"Home",
+    icon:"🧺",
+    description:"Simple storage for everyday essentials."
   },
   {
-    id: 6,
-    name: "Travel Essentials Pouch",
-    cat: "Lifestyle",
-    desc: "A useful travel accessory sample listing.",
-    price: 55,
-    icon: "🧳"
+    id:6,
+    name:"Travel Essentials Pouch",
+    price:55,
+    category:"Lifestyle",
+    icon:"🎒",
+    description:"Keep small travel essentials organised."
   }
 ];
 
-let category = "All";
 let cart = [];
+let activeCategory = "All";
 
-const grid = document.getElementById("grid");
-const search = document.getElementById("search");
-const overlay = document.getElementById("overlay");
-
-function renderProducts() {
-  const q = search.value.trim().toLowerCase();
-
-  const list = products.filter(p =>
-    (category === "All" || p.cat === category) &&
-    (
-      p.name.toLowerCase().includes(q) ||
-      p.desc.toLowerCase().includes(q)
-    )
-  );
-
-  grid.innerHTML = list.length
-    ? list.map(p => `
-      <article class="product">
-        <div class="art" aria-hidden="true">${p.icon}</div>
-
-        <div class="info">
-          <div class="tag">${p.cat} · Sample</div>
-
-          <h3>${p.name}</h3>
-
-          <p>${p.desc}</p>
-
-          <div class="price">
-            GH₵${p.price.toFixed(2)}
-            <small style="font-weight:normal;color:#806b58">
-              · illustrative
-            </small>
-          </div>
-
-          <button class="add" data-add="${p.id}">
-            Add to bag
-          </button>
-        </div>
-      </article>
-    `).join("")
-    : '<div class="empty">No sample products match that search.</div>';
+function money(value){
+  return "GH₵" + value.toFixed(2);
 }
 
-function renderCart() {
-  const quantity = cart.reduce((n, x) => n + x.qty, 0);
+function renderProducts(){
+  const query = document.getElementById("search").value.toLowerCase();
 
-  document.getElementById("count").textContent = quantity;
+  const filtered = products.filter(product =>
+    (activeCategory === "All" || product.category === activeCategory) &&
+    (product.name.toLowerCase().includes(query) ||
+     product.description.toLowerCase().includes(query))
+  );
 
-  document.getElementById("items").innerHTML = cart.length
-    ? cart.map(x => `
-      <div class="cartrow">
-        <div>
-          <b>${x.name}</b>
-          <small>GH₵${x.price.toFixed(2)} × ${x.qty}</small>
-        </div>
+  const container = document.getElementById("products");
 
-        <div>
-          <b>GH₵${(x.price * x.qty).toFixed(2)}</b>
-          <br>
-          <button class="remove" data-remove="${x.id}">
-            Remove
-          </button>
-        </div>
+  if(!filtered.length){
+    container.innerHTML = '<div class="empty">No matching products found.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(product => `
+    <article class="product">
+      <div class="product-art">${product.icon}</div>
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <span class="price">${money(product.price)}</span>
+        <button class="add-button" onclick="addToBag(${product.id})">
+          Add to Bag
+        </button>
       </div>
-    `).join("")
-    : '<p class="empty">Your bag is empty.</p>';
-
-  const total = cart.reduce(
-    (sum, x) => sum + x.price * x.qty,
-    0
-  );
-
-  document.getElementById("total").textContent =
-    "GH₵" + total.toFixed(2);
+    </article>
+  `).join("");
 }
 
-grid.addEventListener("click", event => {
-  const button = event.target.closest("[data-add]");
-
-  if (!button) return;
-
-  const product = products.find(
-    x => x.id === Number(button.dataset.add)
+function setCategory(category,button){
+  activeCategory = category;
+  document.querySelectorAll(".category").forEach(item =>
+    item.classList.remove("active")
   );
-
-  const item = cart.find(x => x.id === product.id);
-
-  if (item) {
-    item.qty++;
-  } else {
-    cart.push({...product, qty: 1});
-  }
-
-  renderCart();
-
-  button.textContent = "Added ✓";
-
-  setTimeout(() => {
-    if (button.isConnected) {
-      button.textContent = "Add to bag";
-    }
-  }, 850);
-});
-
-document.getElementById("items").addEventListener("click", event => {
-  const button = event.target.closest("[data-remove]");
-
-  if (!button) return;
-
-  cart = cart.filter(
-    x => x.id !== Number(button.dataset.remove)
-  );
-
-  renderCart();
-});
-
-document.getElementById("categories").addEventListener("click", event => {
-  const button = event.target.closest("[data-cat]");
-
-  if (!button) return;
-
-  category = button.dataset.cat;
-
-  document.querySelectorAll(".chip").forEach(chip => {
-    chip.classList.toggle("active", chip === button);
-  });
-
+  button.classList.add("active");
   renderProducts();
-});
+}
 
-search.addEventListener("input", renderProducts);
+function addToBag(id){
+  const product = products.find(item => item.id === id);
+  const existing = cart.find(item => item.id === id);
 
-document.getElementById("openCart").onclick = () => {
-  overlay.classList.add("open");
-  renderCart();
-};
-
-document.getElementById("closeCart").onclick = () => {
-  overlay.classList.remove("open");
-};
-
-overlay.addEventListener("click", event => {
-  if (event.target === overlay) {
-    overlay.classList.remove("open");
+  if(existing){
+    existing.quantity++;
+  }else{
+    cart.push({...product,quantity:1});
   }
-});
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    overlay.classList.remove("open");
+  updateBag();
+}
+
+function removeFromBag(id){
+  cart = cart.filter(item => item.id !== id);
+  updateBag();
+}
+
+function changeQuantity(id,change){
+  const item = cart.find(product => product.id === id);
+  if(!item)return;
+
+  item.quantity += change;
+
+  if(item.quantity <= 0){
+    removeFromBag(id);
+  }else{
+    updateBag();
   }
-});
+}
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+function updateBag(){
+  const count = cart.reduce((sum,item)=>sum+item.quantity,0);
+  const total = cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+
+  document.getElementById("bagCount").textContent = count;
+  document.getElementById("cartTotal").textContent = money(total);
+
+  const container = document.getElementById("cartItems");
+
+  if(!cart.length){
+    container.innerHTML = '<p style="color:#D0BDA5">Your bag is empty. Explore our collection!</p>';
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div>
+        <strong>${item.name}</strong><br>
+        <small>${money(item.price)} each</small><br>
+        <button class="remove" onclick="changeQuantity(${item.id},-1)">−</button>
+        ${item.quantity}
+        <button class="remove" onclick="changeQuantity(${item.id},1)">+</button>
+      </div>
+      <div style="text-align:right">
+        <strong>${money(item.price*item.quantity)}</strong><br>
+        <button class="remove" onclick="removeFromBag(${item.id})">Remove</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openBag(){
+  updateBag();
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeBag(){
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function outsideClose(event){
+  if(event.target.id === "overlay")closeBag();
+}
 
 renderProducts();
-renderCart();
+updateBag();
 </script>
-
 </body>
 </html>
