@@ -5,308 +5,554 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#3B2418">
-<title>HACORA | Shop with Confidence</title>
+<title>HACORA | Smart Shopping</title>
+
 <style>
-:root{
---brown:#3B2418;
---brown2:#51301E;
---orange:#B85C2B;
---orange2:#D4773D;
---gold:#C6A15B;
---champagne:#E4C98D;
---ivory:#FFF3DE;
---muted:#D0BDA5;
---line:rgba(228,201,141,.25);
+:root {
+  --brown:#3B2418;
+  --brown2:#51301E;
+  --orange:#B85C2B;
+  --orange2:#D4773D;
+  --gold:#C6A15B;
+  --gold2:#E4C98D;
+  --cream:#FFF3DE;
+  --muted:#D8C4A8;
 }
-*{box-sizing:border-box}
-body{
-margin:0;background:var(--brown);color:var(--ivory);
-font-family:Arial,Helvetica,sans-serif
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--brown);
+  color:var(--cream);
+  font-family:Arial,sans-serif;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{
-text-align:center;padding:10px;background:var(--orange);
-color:white;font-size:12px;letter-spacing:1px
+header {
+  background:#29180F;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  border-bottom:1px solid var(--gold);
 }
-header{
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;padding:18px 5%;border-bottom:1px solid var(--line);
-position:sticky;top:0;background:rgba(59,36,24,.97);z-index:5
+.logo {
+  color:var(--gold2);
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:3px;
 }
-.logo{color:var(--champagne);font-size:25px;font-weight:900;letter-spacing:3px}
-.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}
-.basket-button,.gold-button{
-border:0;border-radius:7px;
-background:linear-gradient(135deg,#E4C98D,#B58A3B);
-color:#382315;padding:12px 17px;font-weight:bold
+button,select,input {
+  font:inherit;
 }
-.hero{
-padding:65px 7%;text-align:center;
-background:radial-gradient(circle at 85% 25%,rgba(184,92,43,.4),transparent 35%),linear-gradient(120deg,#3B2418,#704525)
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:8px;
+  padding:11px 15px;
+  font-weight:bold;
 }
-.hero h1{color:var(--champagne);font-size:clamp(34px,7vw,58px);margin:0 0 15px}
-.hero p{max-width:550px;margin:0 auto 25px;line-height:1.7}
-.section{padding:35px 5%;max-width:1200px;margin:auto}
-.section h2{text-align:center;color:var(--champagne);margin:0 0 24px}
-.search{
-display:block;width:100%;max-width:520px;margin:0 auto 20px;
-padding:14px;border:1px solid var(--gold);border-radius:8px;
-background:var(--ivory);color:#302015
+.gold-btn {
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#29180F;
 }
-.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:28px}
-.category{
-padding:10px 17px;border:1px solid var(--gold);
-border-radius:30px;background:transparent;color:var(--ivory)
+.orange-btn {
+  background:var(--orange);
+  color:white;
 }
-.category.active,.category:hover{background:var(--orange);border-color:var(--orange)}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:19px}
-.product{overflow:hidden;border:1px solid rgba(228,201,141,.3);border-radius:12px;background:var(--orange)}
-.product-art{
-height:155px;display:flex;justify-content:center;align-items:center;
-background:linear-gradient(145deg,#D4773D,#8E421F);font-size:65px
+.outline-btn {
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold2);
 }
-.product-info{padding:17px}
-.product-info h3{margin:0 0 9px;color:var(--ivory)}
-.product-info p{margin:0 0 14px;color:#FFE6CE;font-size:13px;line-height:1.5}
-.price{display:block;color:#FFF0C9;font-weight:bold;font-size:19px;margin-bottom:13px}
-.add-button{
-width:100%;padding:12px;border:0;border-radius:7px;
-background:linear-gradient(135deg,#E4C98D,#C6A15B);
-color:#382315;font-weight:bold
+nav {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:12px 16px;
+  background:var(--brown2);
 }
-.add-button:hover,.gold-button:hover{filter:brightness(1.08)}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
-.notice{
-margin:25px auto 0;max-width:700px;padding:13px;
-border:1px solid var(--line);border-radius:8px;
-color:var(--muted);font-size:12px;line-height:1.6
+nav a {
+  color:var(--cream);
+  text-decoration:none;
+  padding:9px;
+  font-size:14px;
 }
-footer{
-border-top:1px solid var(--line);padding:30px 5%;
-text-align:center;color:var(--muted);font-size:13px;line-height:1.8
+.hero {
+  padding:45px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#51301E,#29180F);
 }
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10}
-.overlay.show{display:block}
-.drawer{
-position:absolute;right:0;top:0;height:100%;width:min(420px,92%);
-overflow:auto;padding:23px;background:#4A2C1C;border-left:2px solid var(--gold)
+.hero h1 {
+  color:var(--gold2);
+  font-size:34px;
+  margin:0 0 12px;
 }
-.drawer-head{display:flex;justify-content:space-between;align-items:center}
-.drawer h2{color:var(--champagne)}
-.close{
-background:transparent;color:var(--ivory);
-border:1px solid var(--gold);border-radius:6px;padding:8px 12px
+.hero p {color:var(--muted)}
+.section {
+  padding:25px 16px;
+  max-width:1100px;
+  margin:auto;
 }
-.basket-item{
-display:flex;justify-content:space-between;gap:10px;
-padding:15px 0;border-bottom:1px solid var(--line)
+.section h2 {color:var(--gold2)}
+.notice {
+  padding:13px;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  color:var(--muted);
+  background:#29180F;
+  line-height:1.5;
+  font-size:13px;
 }
-.basket-item small{color:var(--muted)}
-.remove{border:0;background:transparent;color:#FFC19D;padding:5px}
-.total{
-display:flex;justify-content:space-between;margin:22px 0;
-color:var(--champagne);font-size:20px;font-weight:bold
+.search {
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid var(--gold);
+  background:#29180F;
+  color:white;
+  margin:10px 0;
 }
-.shipping-note{
-padding:12px;background:rgba(198,161,91,.12);
-border:1px solid var(--line);border-radius:8px;
-color:var(--muted);font-size:12px;line-height:1.6
+.filters {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0 20px;
 }
-@media(max-width:480px){
-header{padding:14px 4%}
-.logo{font-size:21px}
-.hero{padding:48px 6%}
-.section{padding:30px 4%}
+.filters button {background:var(--brown2);color:var(--cream)}
+.filters button.active {background:var(--gold);color:#29180F}
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
 }
+.product {
+  background:var(--orange);
+  border:1px solid var(--gold);
+  border-radius:13px;
+  overflow:hidden;
+}
+.product-image {
+  height:155px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#704525;
+  color:var(--gold2);
+  text-align:center;
+  padding:15px;
+  font-size:14px;
+}
+.product-info {padding:15px}
+.product-info h3 {margin-top:0}
+.price {color:#FFF0C5;font-size:19px;font-weight:bold}
+.small {font-size:12px;color:#FFE4C6;line-height:1.5}
+.product button {width:100%;margin-top:10px}
+.panel {
+  background:#29180F;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  padding:17px;
+  margin:14px 0;
+}
+.panel h3 {color:var(--gold2);margin-top:0}
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;
+}
+.stat {
+  background:var(--brown2);
+  border:1px solid #8B682B;
+  border-radius:10px;
+  padding:16px;
+}
+.stat strong {
+  display:block;
+  font-size:23px;
+  color:var(--gold2);
+  margin-top:8px;
+}
+input,select {
+  width:100%;
+  padding:12px;
+  border-radius:7px;
+  border:1px solid var(--gold);
+  background:#29180F;
+  color:white;
+  margin:7px 0;
+}
+.row {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.cart-item {
+  padding:12px 0;
+  border-bottom:1px solid #704525;
+}
+footer {
+  background:#29180F;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--gold);
+  font-size:13px;
+}
+.hidden {display:none}
 </style>
 </head>
+
 <body>
 
-<div class="topbar">WELCOME TO HACORA • SHOP WITH CONFIDENCE</div>
-
 <header>
-<div class="logo">HACORA
-<small>WHERE SMART SHOPPING BEGINS</small>
-</div>
-<button class="basket-button" onclick="openBasket()">
-Basket (<span id="basketCount">0</span>)
-</button>
+  <div class="logo">HACORA</div>
+  <button class="gold-btn" onclick="showCart()">
+    Basket (<span id="basketCount">0</span>)
+  </button>
 </header>
 
-<section class="hero">
-<h1>Discover More.</h1>
-<p>Explore useful finds, everyday essentials and products selected to make shopping simple.</p>
-<button class="gold-button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
-Explore Products
-</button>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#basket">Basket</a>
+  <a href="#operations">Auto AI</a>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Discover More.</h1>
+  <p>Shop with confidence. Discover with ease.</p>
+  <a href="#shop"><button class="gold-btn">Explore Products</button></a>
 </section>
 
-<main class="section" id="shop">
-<h2>Explore Our Collection</h2>
+<main>
 
-<input class="search" id="search" type="search"
-placeholder="Search products..." oninput="renderProducts()">
+<section class="section" id="shop">
+  <h2>Discover Products</h2>
+  <p class="small">Explore our product catalogue.</p>
 
-<div class="categories">
-<button class="category active" onclick="setCategory('All',this)">All</button>
-<button class="category" onclick="setCategory('Home',this)">Home</button>
-<button class="category" onclick="setCategory('Technology',this)">Technology</button>
-<button class="category" onclick="setCategory('Lifestyle',this)">Lifestyle</button>
-</div>
+  <div class="notice">
+    These are demonstration products, not verified supplier listings.
+    Product photos, variations, prices and shipping must be checked
+    against the actual supplier before products are offered for sale.
+  </div>
 
-<div class="products" id="products"></div>
+  <input class="search" id="searchInput"
+    placeholder="Search products..."
+    oninput="renderProducts()">
 
-<div class="notice">
-Product prices shown are demonstration listings and are not yet connected to live supplier prices. Shipping, taxes and delivery estimates must be confirmed before checkout.
-</div>
+  <div class="filters">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Home',this)">Home</button>
+    <button onclick="setCategory('Technology',this)">Technology</button>
+    <button onclick="setCategory('Lifestyle',this)">Lifestyle</button>
+  </div>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="section" id="basket">
+  <h2>Your Shopping Basket</h2>
+  <div class="panel">
+    <div id="cartItems">Your basket is empty.</div>
+    <div class="row">
+      <strong>Subtotal:</strong>
+      <strong id="subtotal">GH₵0.00</strong>
+    </div>
+    <p class="small">
+      Delivery is not included. A real shipping quote must be confirmed
+      for your destination before checkout.
+    </p>
+    <button class="gold-btn" onclick="shippingNotice()">
+      Check Delivery Requirements
+    </button>
+  </div>
+</section>
+
+<section class="section" id="operations">
+  <h2>HACORA Auto AI</h2>
+  <p>Store operations assistant preview.</p>
+
+  <div class="notice">
+    <strong>Preview mode:</strong> This dashboard does not yet connect
+    to CJdropshipping, Alibaba, MoMo, payment providers, customers or
+    live shipping services. It cannot place real orders or verify payments.
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="stat">
+      Product checks
+      <strong id="productChecks">0</strong>
+      <span class="small">Demo checks performed</span>
+    </div>
+    <div class="stat">
+      Orders
+      <strong>0</strong>
+      <span class="small">No live orders connected</span>
+    </div>
+    <div class="stat">
+      Shipping
+      <strong>Pending</strong>
+      <span class="small">Supplier/carrier connection required</span>
+    </div>
+    <div class="stat">
+      Payments
+      <strong>Not connected</strong>
+      <span class="small">No live MoMo processing</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>AI Operations Centre</h3>
+    <p class="small">
+      Run a basic demonstration check of the storefront.
+    </p>
+    <button class="gold-btn" onclick="runStoreCheck()">
+      Run Store Check
+    </button>
+    <div id="aiResult" class="small" style="margin-top:15px">
+      Waiting for a check.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Product Verification Desk</h3>
+    <p class="small">
+      Before publishing a real product, verify:
+    </p>
+    <ul class="small">
+      <li>Supplier identity and product listing.</li>
+      <li>Exact product model and variation.</li>
+      <li>Genuine photos of the selected item.</li>
+      <li>Usage photos that show the same product.</li>
+      <li>Stock, price and package contents.</li>
+      <li>Shipping cost and delivery estimate.</li>
+      <li>Returns, refunds and tracking availability.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>Order Management Desk</h3>
+    <p class="small">
+      Real customer orders will require a secure database and
+      authenticated operator access.
+    </p>
+    <p class="small">Order status: Not connected.</p>
+    <p class="small">Supplier fulfilment: Not connected.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Shipping Management</h3>
+    <p class="small">
+      Shipping must be calculated using the actual item, parcel
+      weight, destination and available delivery method.
+    </p>
+    <p class="small">Live shipping quotes: Not connected.</p>
+  </div>
+
+  <div class="panel">
+    <h3>MoMo and Payment Management</h3>
+    <p class="small">
+      Payment processing must use an approved payment provider.
+      Payment confirmation must be independently verified before
+      any supplier order is submitted.
+    </p>
+    <p class="small">Payment integration: Not connected.</p>
+    <p class="small">
+      Never enter a MoMo PIN, OTP or banking password into this website.
+    </p>
+  </div>
+</section>
+
 </main>
 
 <footer>
-<strong style="color:#E4C98D;letter-spacing:2px">HACORA</strong><br>
-Shop with confidence. Discover with ease.<br>
-Deep brown • Burnt orange • Metallic gold
+  <strong style="color:#E4C98D">HACORA</strong>
+  <p>Where smart shopping begins.</p>
+  <p>Product and shipping information must be verified before purchase.</p>
 </footer>
 
-<div class="overlay" id="overlay" onclick="outsideClose(event)">
-<div class="drawer">
-<div class="drawer-head">
-<h2>Your Basket</h2>
-<button class="close" onclick="closeBasket()">Close</button>
-</div>
-<div id="basketItems"></div>
-<div class="total">
-<span>Subtotal</span>
-<span id="basketTotal">GH₵0.00</span>
-</div>
-<div class="shipping-note">
-Shipping cost is not yet included. The final delivery charge must be confirmed for the customer's destination and selected supplier before payment.
-</div>
-</div>
-</div>
-
 <script>
-const products=[
-{id:1,name:"Everyday Desk Organiser",price:85,category:"Home",icon:"🗂️",description:"A practical organiser for a tidy workspace."},
-{id:2,name:"Compact LED Desk Light",price:120,category:"Technology",icon:"💡",description:"A compact lighting option for your desk."},
-{id:3,name:"Reusable Travel Bottle",price:65,category:"Lifestyle",icon:"🧴",description:"A reusable bottle for everyday travel."},
-{id:4,name:"Wireless Charging Stand",price:145,category:"Technology",icon:"📱",description:"A convenient charging stand for compatible devices."},
-{id:5,name:"Minimal Storage Basket",price:95,category:"Home",icon:"🧺",description:"Simple storage for everyday essentials."},
-{id:6,name:"Travel Essentials Pouch",price:55,category:"Lifestyle",icon:"🎒",description:"Keep small travel essentials organised."}
+const products = [
+  {
+    id:1,
+    name:"Everyday Desk Organiser",
+    price:85,
+    category:"Home",
+    icon:"▦"
+  },
+  {
+    id:2,
+    name:"Compact LED Desk Light",
+    price:120,
+    category:"Technology",
+    icon:"◉"
+  },
+  {
+    id:3,
+    name:"Reusable Travel Bottle",
+    price:65,
+    category:"Lifestyle",
+    icon:"♧"
+  },
+  {
+    id:4,
+    name:"Wireless Charging Stand",
+    price:145,
+    category:"Technology",
+    icon:"▤"
+  },
+  {
+    id:5,
+    name:"Minimal Storage Basket",
+    price:95,
+    category:"Home",
+    icon:"▧"
+  },
+  {
+    id:6,
+    name:"Travel Essentials Pouch",
+    price:55,
+    category:"Lifestyle",
+    icon:"▣"
+  }
 ];
 
-let basket=[];
-let activeCategory="All";
+let cart = [];
+let category = "All";
+let checks = 0;
 
-function money(value){return "GH₵"+value.toFixed(2)}
+function renderProducts() {
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase();
 
-function renderProducts(){
-const query=document.getElementById("search").value.toLowerCase();
-const filtered=products.filter(product=>
-(activeCategory==="All"||product.category===activeCategory)&&
-(product.name.toLowerCase().includes(query)||
-product.description.toLowerCase().includes(query))
-);
+  const filtered = products.filter(p =>
+    (category === "All" || p.category === category) &&
+    p.name.toLowerCase().includes(query)
+  );
 
-const container=document.getElementById("products");
-
-if(!filtered.length){
-container.innerHTML='<div class="empty">No matching products found.</div>';
-return;
+  document.getElementById("productList").innerHTML =
+    filtered.map(p => `
+      <article class="product">
+        <div class="product-image">
+          <div>
+            <div style="font-size:35px">${p.icon}</div>
+            <div>Supplier photo pending verification</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <div class="price">GH₵${p.price.toFixed(2)}</div>
+          <p class="small">${p.category} · Demonstration listing</p>
+          <p class="small">
+            Exact supplier model, images and variations not yet verified.
+          </p>
+          <button class="gold-btn" onclick="addToCart(${p.id})">
+            Add to Basket
+          </button>
+        </div>
+      </article>
+    `).join("") || "<p>No matching products found.</p>";
 }
 
-container.innerHTML=filtered.map(product=>`
-<article class="product">
-<div class="product-art">${product.icon}</div>
-<div class="product-info">
-<h3>${product.name}</h3>
-<p>${product.description}</p>
-<span class="price">${money(product.price)}</span>
-<button class="add-button" onclick="addToBasket(${product.id})">
-Add to Basket
-</button>
-</div>
-</article>
-`).join("");
+function setCategory(value,button) {
+  category = value;
+  document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
 }
 
-function setCategory(category,button){
-activeCategory=category;
-document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
-button.classList.add("active");
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({...product,quantity:1});
+  }
+
+  updateCart();
+}
+
+function changeQuantity(id,amount) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((sum,p) => sum + p.quantity,0);
+  const total = cart.reduce((sum,p) =>
+    sum + p.price * p.quantity,0);
+
+  document.getElementById("basketCount").textContent = count;
+  document.getElementById("subtotal").textContent =
+    "GH₵" + total.toFixed(2);
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length ? cart.map(p => `
+      <div class="cart-item">
+        <div class="row">
+          <strong>${p.name}</strong>
+          <strong>GH₵${(p.price*p.quantity).toFixed(2)}</strong>
+        </div>
+        <div class="row">
+          <span class="small">Quantity: ${p.quantity}</span>
+          <div>
+            <button class="outline-btn"
+              onclick="changeQuantity(${p.id},-1)">−</button>
+            <button class="outline-btn"
+              onclick="changeQuantity(${p.id},1)">+</button>
+          </div>
+        </div>
+      </div>
+    `).join("") : "Your basket is empty.";
+}
+
+function showCart() {
+  document.getElementById("basket").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function shippingNotice() {
+  alert(
+    "Shipping is not connected yet. A verified quote must be obtained for the selected products and destination."
+  );
+}
+
+function runStoreCheck() {
+  checks++;
+
+  const totalProducts = products.length;
+  const basketCount = cart.reduce((sum,p) => sum + p.quantity,0);
+
+  document.getElementById("productChecks").textContent = checks;
+
+  document.getElementById("aiResult").innerHTML = `
+    <strong style="color:#E4C98D">Store check complete.</strong><br>
+    Demo catalogue: ${totalProducts} products.<br>
+    Basket quantity: ${basketCount}.<br>
+    Shopping calculations: Working.<br>
+    Supplier connection: Not connected.<br>
+    Live payment verification: Not connected.<br>
+    Live shipping: Not connected.<br><br>
+    <strong>Next requirement:</strong>
+    Connect verified supplier data and secure backend services.
+  `;
+}
+
 renderProducts();
-}
-
-function addToBasket(id){
-const product=products.find(item=>item.id===id);
-const existing=basket.find(item=>item.id===id);
-
-if(existing)existing.quantity++;
-else basket.push({...product,quantity:1});
-
-updateBasket();
-}
-
-function removeFromBasket(id){
-basket=basket.filter(item=>item.id!==id);
-updateBasket();
-}
-
-function changeQuantity(id,change){
-const item=basket.find(product=>product.id===id);
-if(!item)return;
-
-item.quantity+=change;
-if(item.quantity<=0)removeFromBasket(id);
-else updateBasket();
-}
-
-function updateBasket(){
-const count=basket.reduce((sum,item)=>sum+item.quantity,0);
-const total=basket.reduce((sum,item)=>sum+item.price*item.quantity,0);
-
-document.getElementById("basketCount").textContent=count;
-document.getElementById("basketTotal").textContent=money(total);
-
-const container=document.getElementById("basketItems");
-
-if(!basket.length){
-container.innerHTML='<p style="color:#D0BDA5">Your basket is empty. Explore our collection!</p>';
-return;
-}
-
-container.innerHTML=basket.map(item=>`
-<div class="basket-item">
-<div>
-<strong>${item.name}</strong><br>
-<small>${money(item.price)} each</small><br>
-<button class="remove" onclick="changeQuantity(${item.id},-1)">−</button>
-${item.quantity}
-<button class="remove" onclick="changeQuantity(${item.id},1)">+</button>
-</div>
-<div style="text-align:right">
-<strong>${money(item.price*item.quantity)}</strong><br>
-<button class="remove" onclick="removeFromBasket(${item.id})">Remove</button>
-</div>
-</div>
-`).join("");
-}
-
-function openBasket(){
-updateBasket();
-document.getElementById("overlay").classList.add("show");
-}
-
-function closeBasket(){
-document.getElementById("overlay").classList.remove("show");
-}
-
-function outsideClose(event){
-if(event.target.id==="overlay")closeBasket();
-}
-
-renderProducts();
-updateBasket();
+updateCart();
 </script>
+
 </body>
 </html>
