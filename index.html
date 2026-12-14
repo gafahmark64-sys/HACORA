@@ -7,260 +7,117 @@
 <meta name="theme-color" content="#3B2418">
 <title>HACORA | Shop with Confidence</title>
 <style>
-:root {
-  --brown:#3B2418;
-  --brown2:#51301E;
-  --orange:#B85C2B;
-  --orange2:#D4773D;
-  --gold:#C6A15B;
-  --champagne:#E4C98D;
-  --ivory:#FFF3DE;
-  --muted:#D0BDA5;
-  --line:rgba(228,201,141,.25);
+:root{
+--brown:#3B2418;
+--brown2:#51301E;
+--orange:#B85C2B;
+--orange2:#D4773D;
+--gold:#C6A15B;
+--champagne:#E4C98D;
+--ivory:#FFF3DE;
+--muted:#D0BDA5;
+--line:rgba(228,201,141,.25);
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--brown);
-  color:var(--ivory);
-  font-family:Arial,Helvetica,sans-serif;
+margin:0;background:var(--brown);color:var(--ivory);
+font-family:Arial,Helvetica,sans-serif
 }
-button,input,select{font:inherit}
+button,input{font:inherit}
 button{cursor:pointer}
 .topbar{
-  text-align:center;
-  padding:10px;
-  background:var(--orange);
-  color:white;
-  font-size:12px;
-  letter-spacing:1px;
+text-align:center;padding:10px;background:var(--orange);
+color:white;font-size:12px;letter-spacing:1px
 }
 header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:18px 5%;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  background:rgba(59,36,24,.97);
-  z-index:5;
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:18px 5%;border-bottom:1px solid var(--line);
+position:sticky;top:0;background:rgba(59,36,24,.97);z-index:5
 }
-.logo{
-  color:var(--champagne);
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:3px;
-}
-.logo small{
-  display:block;
-  font-size:9px;
-  letter-spacing:2px;
-  color:var(--muted);
-  margin-top:3px;
-}
-.bag-button,.gold-button{
-  border:0;
-  border-radius:7px;
-  background:linear-gradient(135deg,#E4C98D,#B58A3B);
-  color:#382315;
-  padding:12px 17px;
-  font-weight:bold;
+.logo{color:var(--champagne);font-size:25px;font-weight:900;letter-spacing:3px}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.basket-button,.gold-button{
+border:0;border-radius:7px;
+background:linear-gradient(135deg,#E4C98D,#B58A3B);
+color:#382315;padding:12px 17px;font-weight:bold
 }
 .hero{
-  padding:65px 7%;
-  background:
-    radial-gradient(circle at 85% 25%,rgba(184,92,43,.4),transparent 35%),
-    linear-gradient(120deg,#3B2418,#704525);
-  text-align:center;
+padding:65px 7%;text-align:center;
+background:radial-gradient(circle at 85% 25%,rgba(184,92,43,.4),transparent 35%),linear-gradient(120deg,#3B2418,#704525)
 }
-.hero h1{
-  color:var(--champagne);
-  font-size:clamp(34px,7vw,58px);
-  margin:0 0 15px;
-}
-.hero p{
-  color:var(--ivory);
-  max-width:550px;
-  margin:0 auto 25px;
-  line-height:1.7;
-}
-.section{
-  padding:35px 5%;
-  max-width:1200px;
-  margin:auto;
-}
-.section h2{
-  color:var(--champagne);
-  text-align:center;
-  margin:0 0 24px;
-}
+.hero h1{color:var(--champagne);font-size:clamp(34px,7vw,58px);margin:0 0 15px}
+.hero p{max-width:550px;margin:0 auto 25px;line-height:1.7}
+.section{padding:35px 5%;max-width:1200px;margin:auto}
+.section h2{text-align:center;color:var(--champagne);margin:0 0 24px}
 .search{
-  display:block;
-  width:100%;
-  max-width:520px;
-  margin:0 auto 20px;
-  padding:14px;
-  border:1px solid var(--gold);
-  border-radius:8px;
-  background:#FFF3DE;
-  color:#302015;
+display:block;width:100%;max-width:520px;margin:0 auto 20px;
+padding:14px;border:1px solid var(--gold);border-radius:8px;
+background:var(--ivory);color:#302015
 }
-.categories{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:28px;
-}
+.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:28px}
 .category{
-  padding:10px 17px;
-  border:1px solid var(--gold);
-  border-radius:30px;
-  background:transparent;
-  color:var(--ivory);
+padding:10px 17px;border:1px solid var(--gold);
+border-radius:30px;background:transparent;color:var(--ivory)
 }
-.category.active,.category:hover{
-  background:var(--orange);
-  border-color:var(--orange);
-}
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:19px;
-}
-.product{
-  overflow:hidden;
-  border:1px solid rgba(228,201,141,.3);
-  border-radius:12px;
-  background:var(--orange);
-}
+.category.active,.category:hover{background:var(--orange);border-color:var(--orange)}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:19px}
+.product{overflow:hidden;border:1px solid rgba(228,201,141,.3);border-radius:12px;background:var(--orange)}
 .product-art{
-  height:155px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(145deg,#D4773D,#8E421F);
-  font-size:65px;
+height:155px;display:flex;justify-content:center;align-items:center;
+background:linear-gradient(145deg,#D4773D,#8E421F);font-size:65px
 }
 .product-info{padding:17px}
-.product-info h3{margin:0 0 9px;color:#FFF3DE}
-.product-info p{
-  margin:0 0 14px;
-  color:#FFE6CE;
-  font-size:13px;
-  line-height:1.5;
-}
-.price{
-  display:block;
-  color:#FFF0C9;
-  font-weight:bold;
-  font-size:19px;
-  margin-bottom:13px;
-}
+.product-info h3{margin:0 0 9px;color:var(--ivory)}
+.product-info p{margin:0 0 14px;color:#FFE6CE;font-size:13px;line-height:1.5}
+.price{display:block;color:#FFF0C9;font-weight:bold;font-size:19px;margin-bottom:13px}
 .add-button{
-  width:100%;
-  padding:12px;
-  border:0;
-  border-radius:7px;
-  background:linear-gradient(135deg,#E4C98D,#C6A15B);
-  color:#382315;
-  font-weight:bold;
+width:100%;padding:12px;border:0;border-radius:7px;
+background:linear-gradient(135deg,#E4C98D,#C6A15B);
+color:#382315;font-weight:bold
 }
 .add-button:hover,.gold-button:hover{filter:brightness(1.08)}
-.empty{
-  grid-column:1/-1;
-  text-align:center;
-  color:var(--muted);
-  padding:30px;
-}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
 .notice{
-  margin:25px auto 0;
-  max-width:700px;
-  padding:13px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
+margin:25px auto 0;max-width:700px;padding:13px;
+border:1px solid var(--line);border-radius:8px;
+color:var(--muted);font-size:12px;line-height:1.6
 }
 footer{
-  border-top:1px solid var(--line);
-  padding:30px 5%;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
+border-top:1px solid var(--line);padding:30px 5%;
+text-align:center;color:var(--muted);font-size:13px;line-height:1.8
 }
-.overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.65);
-  z-index:10;
-}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10}
 .overlay.show{display:block}
 .drawer{
-  position:absolute;
-  right:0;
-  top:0;
-  height:100%;
-  width:min(420px,92%);
-  overflow:auto;
-  padding:23px;
-  background:#4A2C1C;
-  border-left:2px solid var(--gold);
+position:absolute;right:0;top:0;height:100%;width:min(420px,92%);
+overflow:auto;padding:23px;background:#4A2C1C;border-left:2px solid var(--gold)
 }
-.drawer-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
 .drawer h2{color:var(--champagne)}
 .close{
-  background:transparent;
-  color:var(--ivory);
-  border:1px solid var(--gold);
-  border-radius:6px;
-  padding:8px 12px;
+background:transparent;color:var(--ivory);
+border:1px solid var(--gold);border-radius:6px;padding:8px 12px
 }
-.cart-item{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:15px 0;
-  border-bottom:1px solid var(--line);
+.basket-item{
+display:flex;justify-content:space-between;gap:10px;
+padding:15px 0;border-bottom:1px solid var(--line)
 }
-.cart-item small{color:var(--muted)}
-.remove{
-  border:0;
-  background:transparent;
-  color:#FFC19D;
-  padding:5px;
-}
+.basket-item small{color:var(--muted)}
+.remove{border:0;background:transparent;color:#FFC19D;padding:5px}
 .total{
-  display:flex;
-  justify-content:space-between;
-  margin:22px 0;
-  color:var(--champagne);
-  font-size:20px;
-  font-weight:bold;
+display:flex;justify-content:space-between;margin:22px 0;
+color:var(--champagne);font-size:20px;font-weight:bold
 }
 .shipping-note{
-  padding:12px;
-  background:rgba(198,161,91,.12);
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
+padding:12px;background:rgba(198,161,91,.12);
+border:1px solid var(--line);border-radius:8px;
+color:var(--muted);font-size:12px;line-height:1.6
 }
 @media(max-width:480px){
-  header{padding:14px 4%}
-  .logo{font-size:21px}
-  .hero{padding:48px 6%}
-  .section{padding:30px 4%}
+header{padding:14px 4%}
+.logo{font-size:21px}
+.hero{padding:48px 6%}
+.section{padding:30px 4%}
 }
 </style>
 </head>
@@ -269,245 +126,187 @@ footer{
 <div class="topbar">WELCOME TO HACORA • SHOP WITH CONFIDENCE</div>
 
 <header>
-  <div class="logo">HACORA
-    <small>WHERE SMART SHOPPING BEGINS</small>
-  </div>
-  <button class="bag-button" onclick="openBag()">
-    Bag (<span id="bagCount">0</span>)
-  </button>
+<div class="logo">HACORA
+<small>WHERE SMART SHOPPING BEGINS</small>
+</div>
+<button class="basket-button" onclick="openBasket()">
+Basket (<span id="basketCount">0</span>)
+</button>
 </header>
 
 <section class="hero">
-  <h1>Discover More.</h1>
-  <p>Explore useful finds, everyday essentials and products selected to make shopping simple.</p>
-  <button class="gold-button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
-    Explore Products
-  </button>
+<h1>Discover More.</h1>
+<p>Explore useful finds, everyday essentials and products selected to make shopping simple.</p>
+<button class="gold-button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+Explore Products
+</button>
 </section>
 
 <main class="section" id="shop">
-  <h2>Explore Our Collection</h2>
+<h2>Explore Our Collection</h2>
 
-  <input class="search" id="search" type="search"
-    placeholder="Search products..."
-    oninput="renderProducts()">
+<input class="search" id="search" type="search"
+placeholder="Search products..." oninput="renderProducts()">
 
-  <div class="categories">
-    <button class="category active" onclick="setCategory('All',this)">All</button>
-    <button class="category" onclick="setCategory('Home',this)">Home</button>
-    <button class="category" onclick="setCategory('Technology',this)">Technology</button>
-    <button class="category" onclick="setCategory('Lifestyle',this)">Lifestyle</button>
-  </div>
+<div class="categories">
+<button class="category active" onclick="setCategory('All',this)">All</button>
+<button class="category" onclick="setCategory('Home',this)">Home</button>
+<button class="category" onclick="setCategory('Technology',this)">Technology</button>
+<button class="category" onclick="setCategory('Lifestyle',this)">Lifestyle</button>
+</div>
 
-  <div class="products" id="products"></div>
+<div class="products" id="products"></div>
 
-  <div class="notice">
-    Product prices shown are demonstration listings and are not yet connected to live supplier prices. Shipping, taxes and delivery estimates must be confirmed before checkout.
-  </div>
+<div class="notice">
+Product prices shown are demonstration listings and are not yet connected to live supplier prices. Shipping, taxes and delivery estimates must be confirmed before checkout.
+</div>
 </main>
 
 <footer>
-  <strong style="color:#E4C98D;letter-spacing:2px">HACORA</strong><br>
-  Shop with confidence. Discover with ease.<br>
-  Deep brown • Burnt orange • Metallic gold
+<strong style="color:#E4C98D;letter-spacing:2px">HACORA</strong><br>
+Shop with confidence. Discover with ease.<br>
+Deep brown • Burnt orange • Metallic gold
 </footer>
 
 <div class="overlay" id="overlay" onclick="outsideClose(event)">
-  <div class="drawer">
-    <div class="drawer-head">
-      <h2>Your Shopping Bag</h2>
-      <button class="close" onclick="closeBag()">Close</button>
-    </div>
-
-    <div id="cartItems"></div>
-
-    <div class="total">
-      <span>Subtotal</span>
-      <span id="cartTotal">GH₵0.00</span>
-    </div>
-
-    <div class="shipping-note">
-      Shipping cost is not yet included. The final delivery charge must be confirmed for the customer's destination and selected supplier before payment.
-    </div>
-  </div>
+<div class="drawer">
+<div class="drawer-head">
+<h2>Your Basket</h2>
+<button class="close" onclick="closeBasket()">Close</button>
+</div>
+<div id="basketItems"></div>
+<div class="total">
+<span>Subtotal</span>
+<span id="basketTotal">GH₵0.00</span>
+</div>
+<div class="shipping-note">
+Shipping cost is not yet included. The final delivery charge must be confirmed for the customer's destination and selected supplier before payment.
+</div>
+</div>
 </div>
 
 <script>
-const products = [
-  {
-    id:1,
-    name:"Everyday Desk Organiser",
-    price:85,
-    category:"Home",
-    icon:"🗂️",
-    description:"A practical organiser for a tidy workspace."
-  },
-  {
-    id:2,
-    name:"Compact LED Desk Light",
-    price:120,
-    category:"Technology",
-    icon:"💡",
-    description:"A compact lighting option for your desk."
-  },
-  {
-    id:3,
-    name:"Reusable Travel Bottle",
-    price:65,
-    category:"Lifestyle",
-    icon:"🧴",
-    description:"A reusable bottle for everyday travel."
-  },
-  {
-    id:4,
-    name:"Wireless Charging Stand",
-    price:145,
-    category:"Technology",
-    icon:"📱",
-    description:"A convenient charging stand for compatible devices."
-  },
-  {
-    id:5,
-    name:"Minimal Storage Basket",
-    price:95,
-    category:"Home",
-    icon:"🧺",
-    description:"Simple storage for everyday essentials."
-  },
-  {
-    id:6,
-    name:"Travel Essentials Pouch",
-    price:55,
-    category:"Lifestyle",
-    icon:"🎒",
-    description:"Keep small travel essentials organised."
-  }
+const products=[
+{id:1,name:"Everyday Desk Organiser",price:85,category:"Home",icon:"🗂️",description:"A practical organiser for a tidy workspace."},
+{id:2,name:"Compact LED Desk Light",price:120,category:"Technology",icon:"💡",description:"A compact lighting option for your desk."},
+{id:3,name:"Reusable Travel Bottle",price:65,category:"Lifestyle",icon:"🧴",description:"A reusable bottle for everyday travel."},
+{id:4,name:"Wireless Charging Stand",price:145,category:"Technology",icon:"📱",description:"A convenient charging stand for compatible devices."},
+{id:5,name:"Minimal Storage Basket",price:95,category:"Home",icon:"🧺",description:"Simple storage for everyday essentials."},
+{id:6,name:"Travel Essentials Pouch",price:55,category:"Lifestyle",icon:"🎒",description:"Keep small travel essentials organised."}
 ];
 
-let cart = [];
-let activeCategory = "All";
+let basket=[];
+let activeCategory="All";
 
-function money(value){
-  return "GH₵" + value.toFixed(2);
-}
+function money(value){return "GH₵"+value.toFixed(2)}
 
 function renderProducts(){
-  const query = document.getElementById("search").value.toLowerCase();
+const query=document.getElementById("search").value.toLowerCase();
+const filtered=products.filter(product=>
+(activeCategory==="All"||product.category===activeCategory)&&
+(product.name.toLowerCase().includes(query)||
+product.description.toLowerCase().includes(query))
+);
 
-  const filtered = products.filter(product =>
-    (activeCategory === "All" || product.category === activeCategory) &&
-    (product.name.toLowerCase().includes(query) ||
-     product.description.toLowerCase().includes(query))
-  );
+const container=document.getElementById("products");
 
-  const container = document.getElementById("products");
+if(!filtered.length){
+container.innerHTML='<div class="empty">No matching products found.</div>';
+return;
+}
 
-  if(!filtered.length){
-    container.innerHTML = '<div class="empty">No matching products found.</div>';
-    return;
-  }
-
-  container.innerHTML = filtered.map(product => `
-    <article class="product">
-      <div class="product-art">${product.icon}</div>
-      <div class="product-info">
-        <h3>${product.name}</h3>
-        <p>${product.description}</p>
-        <span class="price">${money(product.price)}</span>
-        <button class="add-button" onclick="addToBag(${product.id})">
-          Add to Bag
-        </button>
-      </div>
-    </article>
-  `).join("");
+container.innerHTML=filtered.map(product=>`
+<article class="product">
+<div class="product-art">${product.icon}</div>
+<div class="product-info">
+<h3>${product.name}</h3>
+<p>${product.description}</p>
+<span class="price">${money(product.price)}</span>
+<button class="add-button" onclick="addToBasket(${product.id})">
+Add to Basket
+</button>
+</div>
+</article>
+`).join("");
 }
 
 function setCategory(category,button){
-  activeCategory = category;
-  document.querySelectorAll(".category").forEach(item =>
-    item.classList.remove("active")
-  );
-  button.classList.add("active");
-  renderProducts();
+activeCategory=category;
+document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
+renderProducts();
 }
 
-function addToBag(id){
-  const product = products.find(item => item.id === id);
-  const existing = cart.find(item => item.id === id);
+function addToBasket(id){
+const product=products.find(item=>item.id===id);
+const existing=basket.find(item=>item.id===id);
 
-  if(existing){
-    existing.quantity++;
-  }else{
-    cart.push({...product,quantity:1});
-  }
+if(existing)existing.quantity++;
+else basket.push({...product,quantity:1});
 
-  updateBag();
+updateBasket();
 }
 
-function removeFromBag(id){
-  cart = cart.filter(item => item.id !== id);
-  updateBag();
+function removeFromBasket(id){
+basket=basket.filter(item=>item.id!==id);
+updateBasket();
 }
 
 function changeQuantity(id,change){
-  const item = cart.find(product => product.id === id);
-  if(!item)return;
+const item=basket.find(product=>product.id===id);
+if(!item)return;
 
-  item.quantity += change;
-
-  if(item.quantity <= 0){
-    removeFromBag(id);
-  }else{
-    updateBag();
-  }
+item.quantity+=change;
+if(item.quantity<=0)removeFromBasket(id);
+else updateBasket();
 }
 
-function updateBag(){
-  const count = cart.reduce((sum,item)=>sum+item.quantity,0);
-  const total = cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+function updateBasket(){
+const count=basket.reduce((sum,item)=>sum+item.quantity,0);
+const total=basket.reduce((sum,item)=>sum+item.price*item.quantity,0);
 
-  document.getElementById("bagCount").textContent = count;
-  document.getElementById("cartTotal").textContent = money(total);
+document.getElementById("basketCount").textContent=count;
+document.getElementById("basketTotal").textContent=money(total);
 
-  const container = document.getElementById("cartItems");
+const container=document.getElementById("basketItems");
 
-  if(!cart.length){
-    container.innerHTML = '<p style="color:#D0BDA5">Your bag is empty. Explore our collection!</p>';
-    return;
-  }
-
-  container.innerHTML = cart.map(item => `
-    <div class="cart-item">
-      <div>
-        <strong>${item.name}</strong><br>
-        <small>${money(item.price)} each</small><br>
-        <button class="remove" onclick="changeQuantity(${item.id},-1)">−</button>
-        ${item.quantity}
-        <button class="remove" onclick="changeQuantity(${item.id},1)">+</button>
-      </div>
-      <div style="text-align:right">
-        <strong>${money(item.price*item.quantity)}</strong><br>
-        <button class="remove" onclick="removeFromBag(${item.id})">Remove</button>
-      </div>
-    </div>
-  `).join("");
+if(!basket.length){
+container.innerHTML='<p style="color:#D0BDA5">Your basket is empty. Explore our collection!</p>';
+return;
 }
 
-function openBag(){
-  updateBag();
-  document.getElementById("overlay").classList.add("show");
+container.innerHTML=basket.map(item=>`
+<div class="basket-item">
+<div>
+<strong>${item.name}</strong><br>
+<small>${money(item.price)} each</small><br>
+<button class="remove" onclick="changeQuantity(${item.id},-1)">−</button>
+${item.quantity}
+<button class="remove" onclick="changeQuantity(${item.id},1)">+</button>
+</div>
+<div style="text-align:right">
+<strong>${money(item.price*item.quantity)}</strong><br>
+<button class="remove" onclick="removeFromBasket(${item.id})">Remove</button>
+</div>
+</div>
+`).join("");
 }
 
-function closeBag(){
-  document.getElementById("overlay").classList.remove("show");
+function openBasket(){
+updateBasket();
+document.getElementById("overlay").classList.add("show");
+}
+
+function closeBasket(){
+document.getElementById("overlay").classList.remove("show");
 }
 
 function outsideClose(event){
-  if(event.target.id === "overlay")closeBag();
+if(event.target.id==="overlay")closeBasket();
 }
 
 renderProducts();
-updateBag();
+updateBasket();
 </script>
 </body>
 </html>
