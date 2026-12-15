@@ -3,13 +3,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3B2418">
-<title>HACORA | Smart Shopping</title>
+<title>HACORA | Discover More</title>
 
 <style>
 :root {
   --brown:#3B2418;
+  --dark:#29180F;
   --brown2:#51301E;
   --orange:#B85C2B;
   --orange2:#D4773D;
@@ -18,191 +19,213 @@
   --cream:#FFF3DE;
   --muted:#D8C4A8;
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
   margin:0;
   background:var(--brown);
   color:var(--cream);
   font-family:Arial,sans-serif;
 }
-header {
-  background:#29180F;
-  padding:18px;
+header{
+  background:var(--dark);
+  padding:17px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
   gap:12px;
   border-bottom:1px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:5;
 }
-.logo {
+.logo{
   color:var(--gold2);
-  font-size:25px;
+  font-size:26px;
   font-weight:bold;
-  letter-spacing:3px;
+  letter-spacing:4px;
 }
-button,select,input {font:inherit}
-button {
-  cursor:pointer;
-  border:0;
+button{cursor:pointer;font:inherit}
+.btn{
+  padding:11px 16px;
   border-radius:8px;
-  padding:11px 15px;
   font-weight:bold;
+  border:1px solid transparent;
 }
-.gold-btn {
+.gold-btn{
   background:linear-gradient(135deg,var(--gold2),var(--gold));
-  color:#29180F;
+  color:var(--dark);
 }
-.orange-btn {background:var(--orange);color:white}
-.outline-btn {
+.orange-btn{background:var(--orange);color:white}
+.outline-btn{
   background:transparent;
-  border:1px solid var(--gold);
   color:var(--gold2);
+  border-color:var(--gold);
 }
-nav {
+nav{
   display:flex;
   gap:8px;
-  flex-wrap:wrap;
   padding:12px 16px;
   background:var(--brown2);
+  flex-wrap:wrap;
 }
-nav a {
+nav a{
   color:var(--cream);
   text-decoration:none;
   padding:9px;
   font-size:14px;
 }
-.hero {
-  padding:45px 20px;
+.hero{
   text-align:center;
-  background:linear-gradient(135deg,#51301E,#29180F);
+  padding:55px 20px;
+  background:linear-gradient(135deg,#704525,#29180F);
+  border-bottom:1px solid var(--gold);
 }
-.hero h1 {
+.hero h1{
   color:var(--gold2);
-  font-size:34px;
+  font-size:clamp(30px,6vw,46px);
   margin:0 0 12px;
 }
-.hero p {color:var(--muted)}
-.section {
-  padding:25px 16px;
+.hero p{color:var(--muted);line-height:1.6}
+.section{
   max-width:1100px;
   margin:auto;
+  padding:28px 16px;
 }
-.section h2 {color:var(--gold2)}
-.notice {
-  padding:13px;
+h2,h3{color:var(--gold2)}
+.small{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.notice{
+  background:var(--dark);
   border:1px solid var(--gold);
   border-radius:10px;
+  padding:14px;
   color:var(--muted);
-  background:#29180F;
-  line-height:1.5;
   font-size:13px;
+  line-height:1.6;
 }
-.search {
+.search{
   width:100%;
-  padding:13px;
-  border-radius:8px;
-  border:1px solid var(--gold);
-  background:#29180F;
+  padding:14px;
+  background:var(--dark);
   color:white;
-  margin:10px 0;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  margin:14px 0;
 }
-.filters {
+.filters{
   display:flex;
-  gap:8px;
   flex-wrap:wrap;
+  gap:8px;
   margin:12px 0 20px;
 }
-.filters button {background:var(--brown2);color:var(--cream)}
-.filters button.active {background:var(--gold);color:#29180F}
-.products {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
+.filters button{
+  background:var(--brown2);
+  color:var(--cream);
+  border:1px solid var(--gold);
+  padding:10px 14px;
+  border-radius:20px;
 }
-.product {
-  background:var(--orange);
+.filters button.active{
+  background:var(--gold);
+  color:var(--dark);
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
+  gap:17px;
+}
+.product{
+  background:var(--brown2);
   border:1px solid var(--gold);
   border-radius:13px;
   overflow:hidden;
+  transition:transform .2s;
 }
-.product-image {
-  height:155px;
+.product:hover{transform:translateY(-3px)}
+.product-image{
+  height:175px;
+  background:linear-gradient(135deg,#704525,#29180F);
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#704525;
-  color:var(--gold2);
   text-align:center;
   padding:15px;
-  font-size:14px;
+  color:var(--gold2);
 }
-.product-info {padding:15px}
-.product-info h3 {margin-top:0}
-.price {color:#FFF0C5;font-size:19px;font-weight:bold}
-.small {font-size:12px;color:#FFE4C6;line-height:1.5}
-.product button {width:100%;margin-top:10px}
-.panel {
-  background:#29180F;
+.product-symbol{font-size:45px;margin-bottom:8px}
+.product-info{padding:16px}
+.product-info h3{font-size:17px;min-height:40px}
+.price{
+  color:var(--gold2);
+  font-size:20px;
+  font-weight:bold;
+  margin:10px 0;
+}
+.product-info button{width:100%;margin-top:10px}
+.panel{
+  background:var(--dark);
   border:1px solid var(--gold);
   border-radius:12px;
   padding:17px;
+  margin:15px 0;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.cart-item{
+  padding:13px 0;
+  border-bottom:1px solid #704525;
+}
+.safety-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
   margin:14px 0;
 }
-.panel h3 {color:var(--gold2);margin-top:0}
-.dashboard-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:13px;
-}
-.stat {
-  background:var(--brown2);
-  border:1px solid #8B682B;
-  border-radius:10px;
-  padding:16px;
-}
-.stat strong {
-  display:block;
-  font-size:23px;
-  color:var(--gold2);
-  margin-top:8px;
-}
-input,select {
+.safety-actions button{flex:1 1 150px}
+input,select{
   width:100%;
   padding:12px;
-  border-radius:7px;
   border:1px solid var(--gold);
-  background:#29180F;
+  border-radius:8px;
+  background:var(--dark);
   color:white;
   margin:7px 0;
 }
-.row {
-  display:flex;
-  gap:10px;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
 }
-.cart-item {
-  padding:12px 0;
-  border-bottom:1px solid #704525;
+.stat{
+  background:var(--brown2);
+  padding:17px;
+  border:1px solid var(--gold);
+  border-radius:10px;
 }
-footer {
-  background:#29180F;
-  padding:25px;
+.stat strong{
+  display:block;
+  color:var(--gold2);
+  font-size:22px;
+  margin-top:8px;
+}
+footer{
+  background:var(--dark);
   text-align:center;
-  color:var(--muted);
+  padding:27px;
   border-top:1px solid var(--gold);
-  font-size:13px;
+  color:var(--muted);
 }
-.safety-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:12px 0;
-}
-.safety-actions button {flex:1 1 145px}
-button:focus-visible,a:focus-visible,input:focus-visible {
+button:focus-visible,a:focus-visible,input:focus-visible{
   outline:2px solid var(--gold2);
   outline-offset:3px;
 }
@@ -213,7 +236,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 
 <header>
   <div class="logo">HACORA</div>
-  <button class="gold-btn" onclick="showCart()">
+  <button class="btn gold-btn" onclick="showCart()">
     Basket (<span id="basketCount">0</span>)
   </button>
 </header>
@@ -227,24 +250,26 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 
 <section class="hero" id="home">
   <h1>Discover More.</h1>
-  <p>Shop with confidence. Discover with ease.</p>
-  <a href="#shop"><button class="gold-btn">Explore Products</button></a>
+  <p>Thoughtfully selected products. A refined shopping experience.</p>
+  <a href="#shop">
+    <button class="btn gold-btn">Explore Collection</button>
+  </a>
 </section>
 
 <main>
 
 <section class="section" id="shop">
-  <h2>Discover Products</h2>
-  <p class="small">Explore our product catalogue.</p>
+  <h2>HACORA Collection</h2>
+  <p class="small">Explore our demonstration catalogue.</p>
 
   <div class="notice">
-    These are demonstration products, not verified supplier listings.
-    Product photos, variations, prices and shipping must be checked
-    against the actual supplier before products are offered for sale.
+    Catalogue demonstration: these products and prices are illustrative.
+    Supplier availability, actual specifications, product photographs,
+    variations and delivery charges have not yet been verified.
   </div>
 
-  <input class="search" id="searchInput"
-    placeholder="Search products..."
+  <input id="searchInput" class="search"
+    placeholder="Search the collection..."
     oninput="renderProducts()">
 
   <div class="filters">
@@ -254,26 +279,26 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     <button onclick="setCategory('Lifestyle',this)">Lifestyle</button>
   </div>
 
-  <div class="products" id="productList"></div>
+  <div id="productList" class="products"></div>
 </section>
 
 <section class="section" id="basket">
-  <h2>Your Shopping Basket</h2>
+  <h2>Your Basket</h2>
 
   <div class="panel">
     <div id="cartItems">Your basket is empty.</div>
 
-    <div class="row">
-      <strong>Subtotal:</strong>
+    <div class="row" style="margin-top:16px">
+      <strong>Subtotal</strong>
       <strong id="subtotal">GH₵0.00</strong>
     </div>
 
     <p class="small">
-      Delivery is not included. A real shipping quote must be confirmed
-      for your destination before checkout.
+      Delivery is not included. A verified shipping quotation
+      is required before checkout.
     </p>
 
-    <button class="gold-btn" onclick="shippingNotice()">
+    <button class="btn gold-btn" onclick="shippingNotice()">
       Check Delivery Requirements
     </button>
   </div>
@@ -281,21 +306,20 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   <div class="panel">
     <h3>Basket Safety</h3>
     <p class="small">
-      Download a backup of your basket so you can restore it if
-      browser storage is lost or cleared.
+      Download your basket backup and restore it when needed.
     </p>
 
     <div class="safety-actions">
-      <button class="gold-btn" onclick="downloadCartBackup()">
-        Download Basket Backup
+      <button class="btn gold-btn" onclick="downloadCartBackup()">
+        Download Backup
       </button>
 
-      <button class="outline-btn"
+      <button class="btn outline-btn"
         onclick="document.getElementById('restoreCartFile').click()">
-        Restore Basket
+        Restore Backup
       </button>
 
-      <button class="outline-btn" onclick="clearCartSafely()">
+      <button class="btn outline-btn" onclick="clearCartSafely()">
         Clear Basket
       </button>
     </div>
@@ -303,105 +327,86 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     <input id="restoreCartFile"
       type="file"
       accept=".json,application/json"
-      style="display:none"
+      hidden
       onchange="restoreCartBackup(event)">
 
     <p id="backupStatus" class="small" role="status" aria-live="polite">
-      Your basket is saved in this browser. Keep a separate backup too.
+      Your basket is saved in this browser.
     </p>
   </div>
 </section>
 
 <section class="section" id="operations">
   <h2>HACORA Auto AI</h2>
-  <p>Store operations assistant preview.</p>
 
   <div class="notice">
-    <strong>Preview mode:</strong> This dashboard does not yet connect
-    to CJdropshipping, Alibaba, MoMo, payment providers, customers or
-    live shipping services. It cannot place real orders or verify payments.
+    <strong>Preview mode:</strong> Supplier, payment, shipping and
+    customer-order integrations are not connected yet.
   </div>
 
-  <div class="dashboard-grid">
+  <div class="dashboard" style="margin-top:15px">
     <div class="stat">
-      Product checks
-      <strong id="productChecks">0</strong>
-      <span class="small">Demo checks performed</span>
+      Product catalogue
+      <strong id="productChecks">6</strong>
+      <span class="small">Demonstration products</span>
     </div>
-
     <div class="stat">
-      Orders
-      <strong>0</strong>
-      <span class="small">No live orders connected</span>
+      Basket
+      <strong>Local</strong>
+      <span class="small">Browser storage</span>
     </div>
-
     <div class="stat">
       Shipping
       <strong>Pending</strong>
-      <span class="small">Supplier/carrier connection required</span>
+      <span class="small">Live quotation not connected</span>
     </div>
-
     <div class="stat">
       Payments
       <strong>Not connected</strong>
-      <span class="small">No live MoMo processing</span>
+      <span class="small">No payment processing</span>
     </div>
   </div>
 
   <div class="panel">
-    <h3>AI Operations Centre</h3>
-    <p class="small">Run a basic demonstration check of the storefront.</p>
-
-    <button class="gold-btn" onclick="runStoreCheck()">
+    <h3>Operations Check</h3>
+    <p class="small">Run a demonstration check of the storefront.</p>
+    <button class="btn gold-btn" onclick="runStoreCheck()">
       Run Store Check
     </button>
-
-    <div id="aiResult" class="small" style="margin-top:15px">
+    <div id="aiResult" class="small" style="margin-top:14px">
       Waiting for a check.
     </div>
   </div>
 
   <div class="panel">
-    <h3>Product Verification Desk</h3>
-    <p class="small">Before publishing a real product, verify:</p>
+    <h3>Product Verification</h3>
     <ul class="small">
       <li>Supplier identity and product listing.</li>
-      <li>Exact product model and variation.</li>
-      <li>Genuine photos of the selected item.</li>
-      <li>Usage photos that show the same product.</li>
-      <li>Stock, price and package contents.</li>
-      <li>Shipping cost and delivery estimate.</li>
-      <li>Returns, refunds and tracking availability.</li>
+      <li>Exact model, colour, size and variation.</li>
+      <li>Authentic photographs matching the selected product.</li>
+      <li>Real usage photographs of the same product.</li>
+      <li>Specifications and package contents.</li>
+      <li>Stock, price and delivery charges.</li>
+      <li>Returns, refunds and tracking.</li>
     </ul>
   </div>
 
   <div class="panel">
-    <h3>Order Management Desk</h3>
+    <h3>Order Management</h3>
     <p class="small">
-      Real customer orders will require a secure database and
-      authenticated operator access.
+      A secure backend and authenticated operator access will be
+      required for actual customer orders.
     </p>
-    <p class="small">Order status: Not connected.</p>
+    <p class="small">Live order management: Not connected.</p>
     <p class="small">Supplier fulfilment: Not connected.</p>
   </div>
 
   <div class="panel">
-    <h3>Shipping Management</h3>
+    <h3>Payment Protection</h3>
     <p class="small">
-      Shipping must be calculated using the actual item, parcel
-      weight, destination and available delivery method.
+      Actual payment confirmation must be independently verified
+      before supplier fulfilment.
     </p>
-    <p class="small">Live shipping quotes: Not connected.</p>
-  </div>
-
-  <div class="panel">
-    <h3>MoMo and Payment Management</h3>
-    <p class="small">
-      Payment processing must use an approved payment provider.
-      Payment confirmation must be independently verified before
-      any supplier order is submitted.
-    </p>
-    <p class="small">Payment integration: Not connected.</p>
     <p class="small">
       Never enter a MoMo PIN, OTP or banking password into this website.
     </p>
@@ -411,359 +416,362 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 </main>
 
 <footer>
-  <strong style="color:#E4C98D">HACORA</strong>
-  <p>Where smart shopping begins.</p>
-  <p>Product and shipping information must be verified before purchase.</p>
+  <strong style="color:#E4C98D;letter-spacing:3px">HACORA</strong>
+  <p>Discover More.</p>
+  <p class="small">Product and delivery information must be verified.</p>
 </footer>
 
 <script>
 const products = [
-  {id:1,name:"Everyday Desk Organiser",price:85,category:"Home",icon:"▦"},
-  {id:2,name:"Compact LED Desk Light",price:120,category:"Technology",icon:"◉"},
-  {id:3,name:"Reusable Travel Bottle",price:65,category:"Lifestyle",icon:"♧"},
-  {id:4,name:"Wireless Charging Stand",price:145,category:"Technology",icon:"▤"},
-  {id:5,name:"Minimal Storage Basket",price:95,category:"Home",icon:"▧"},
-  {id:6,name:"Travel Essentials Pouch",price:55,category:"Lifestyle",icon:"▣"}
+  {
+    id:1,
+    name:"Executive Desk Organiser",
+    price:85,
+    category:"Home",
+    icon:"▦"
+  },
+  {
+    id:2,
+    name:"Ambient LED Desk Lamp",
+    price:120,
+    category:"Technology",
+    icon:"◉"
+  },
+  {
+    id:3,
+    name:"Signature Travel Bottle",
+    price:65,
+    category:"Lifestyle",
+    icon:"♧"
+  },
+  {
+    id:4,
+    name:"Precision Wireless Charging Stand",
+    price:145,
+    category:"Technology",
+    icon:"▤"
+  },
+  {
+    id:5,
+    name:"Modern Living Storage Basket",
+    price:95,
+    category:"Home",
+    icon:"▧"
+  },
+  {
+    id:6,
+    name:"Signature Travel Organiser",
+    price:55,
+    category:"Lifestyle",
+    icon:"▣"
+  }
 ];
 
 const CART_KEY = "hacora_cart_v1";
 
-function loadSavedCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+function loadSavedCart(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+    if(!Array.isArray(saved))return [];
 
-    if (!Array.isArray(saved)) return [];
-
-    return saved.filter(item =>
-      products.some(product => product.id === item.id) &&
-      Number.isInteger(item.quantity) &&
-      item.quantity > 0 &&
-      item.quantity <= 99
-    ).map(item => {
-      const product = products.find(p => p.id === item.id);
+    return saved.filter(item=>
+      products.some(p=>p.id===item.id)&&
+      Number.isInteger(item.quantity)&&
+      item.quantity>0&&item.quantity<=99
+    ).map(item=>{
+      const product=products.find(p=>p.id===item.id);
       return {...product,quantity:item.quantity};
     });
-  } catch (error) {
-    console.warn("Could not load basket:",error);
+  }catch(error){
     return [];
   }
 }
 
-let cart = loadSavedCart();
-let category = "All";
-let checks = 0;
+let cart=loadSavedCart();
+let category="All";
+let checks=0;
 
-function saveCart() {
-  try {
+function saveCart(){
+  try{
     localStorage.setItem(CART_KEY,JSON.stringify(cart));
     return true;
-  } catch (error) {
-    console.error("Basket could not be saved:",error);
+  }catch(error){
     return false;
   }
 }
 
-function renderProducts() {
-  const query = document.getElementById("searchInput")
+function renderProducts(){
+  const query=document.getElementById("searchInput")
     .value.toLowerCase();
 
-  const filtered = products.filter(p =>
-    (category === "All" || p.category === category) &&
+  const filtered=products.filter(p=>
+    (category==="All"||p.category===category)&&
     p.name.toLowerCase().includes(query)
   );
 
-  document.getElementById("productList").innerHTML =
-    filtered.map(p => `
+  document.getElementById("productList").innerHTML=
+    filtered.map(p=>`
       <article class="product">
         <div class="product-image">
           <div>
-            <div style="font-size:35px">${p.icon}</div>
-            <div>Supplier photo pending verification</div>
+            <div class="product-symbol">${p.icon}</div>
+            <div>Product photograph pending verification</div>
           </div>
         </div>
 
         <div class="product-info">
           <h3>${p.name}</h3>
           <div class="price">GH₵${p.price.toFixed(2)}</div>
-          <p class="small">${p.category} · Demonstration listing</p>
+          <p class="small">${p.category}</p>
           <p class="small">
-            Exact supplier model, images and variations not yet verified.
+            Demonstration listing. Actual supplier specifications
+            and images are not yet verified.
           </p>
-          <button class="gold-btn" onclick="addToCart(${p.id})">
+          <button class="btn gold-btn"
+            onclick="addToCart(${p.id})">
             Add to Basket
           </button>
         </div>
       </article>
-    `).join("") || "<p>No matching products found.</p>";
+    `).join("")||"<p>No matching products found.</p>";
 }
 
-function setCategory(value,button) {
-  category = value;
-
+function setCategory(value,button){
+  category=value;
   document.querySelectorAll(".filters button")
-    .forEach(b => b.classList.remove("active"));
-
+    .forEach(b=>b.classList.remove("active"));
   button.classList.add("active");
   renderProducts();
 }
 
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
+function addToCart(id){
+  const product=products.find(p=>p.id===id);
+  if(!product)return;
 
-  const existing = cart.find(item => item.id === id);
+  const existing=cart.find(p=>p.id===id);
 
-  if (existing) {
-    if (existing.quantity >= 99) {
+  if(existing){
+    if(existing.quantity>=99){
       alert("Maximum quantity reached.");
       return;
     }
     existing.quantity++;
-  } else {
+  }else{
     cart.push({...product,quantity:1});
   }
-
   updateCart();
 }
 
-function changeQuantity(id,amount) {
-  const item = cart.find(p => p.id === id);
-  if (!item) return;
+function changeQuantity(id,amount){
+  const item=cart.find(p=>p.id===id);
+  if(!item)return;
 
-  if (amount > 0 && item.quantity >= 99) {
+  if(amount>0&&item.quantity>=99){
     alert("Maximum quantity reached.");
     return;
   }
 
-  item.quantity += amount;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(p => p.id !== id);
+  item.quantity+=amount;
+  if(item.quantity<=0){
+    cart=cart.filter(p=>p.id!==id);
   }
-
   updateCart();
 }
 
-function updateCart() {
-  const saved = saveCart();
+function updateCart(){
+  const saved=saveCart();
+  const count=cart.reduce((sum,p)=>sum+p.quantity,0);
+  const total=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
 
-  const count = cart.reduce((sum,p) => sum + p.quantity,0);
-  const total = cart.reduce((sum,p) => sum + p.price*p.quantity,0);
+  document.getElementById("basketCount").textContent=count;
+  document.getElementById("subtotal").textContent=
+    "GH₵"+total.toFixed(2);
 
-  document.getElementById("basketCount").textContent = count;
-  document.getElementById("subtotal").textContent =
-    "GH₵" + total.toFixed(2);
-
-  document.getElementById("cartItems").innerHTML =
-    cart.length ? cart.map(p => `
+  document.getElementById("cartItems").innerHTML=
+    cart.length?cart.map(p=>`
       <div class="cart-item">
         <div class="row">
           <strong>${p.name}</strong>
           <strong>GH₵${(p.price*p.quantity).toFixed(2)}</strong>
         </div>
-
         <div class="row">
           <span class="small">Quantity: ${p.quantity}</span>
           <div>
-            <button class="outline-btn"
+            <button class="btn outline-btn"
               onclick="changeQuantity(${p.id},-1)">−</button>
-            <button class="outline-btn"
+            <button class="btn outline-btn"
               onclick="changeQuantity(${p.id},1)">+</button>
           </div>
         </div>
       </div>
-    `).join("") : "Your basket is empty.";
+    `).join(""):"Your basket is empty.";
 
-  if (!saved) {
-    document.getElementById("backupStatus").textContent =
-      "Warning: Browser storage could not save your latest basket change. Download a backup if possible.";
+  if(!saved){
+    document.getElementById("backupStatus").textContent=
+      "Warning: Browser storage could not save your latest basket.";
   }
 }
 
-function downloadCartBackup() {
-  const backup = {
+function downloadCartBackup(){
+  const backup={
     app:"HACORA",
     backupVersion:1,
     createdAt:new Date().toISOString(),
-    items:cart.map(item => ({
-      id:item.id,
-      quantity:item.quantity
-    }))
+    items:cart.map(p=>({id:p.id,quantity:p.quantity}))
   };
 
-  try {
-    const blob = new Blob(
+  try{
+    const blob=new Blob(
       [JSON.stringify(backup,null,2)],
       {type:"application/json"}
     );
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "hacora-basket-backup.json";
-
+    link.href=url;
+    link.download="hacora-basket-backup.json";
     document.body.appendChild(link);
     link.click();
     link.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url),1000);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
 
-    document.getElementById("backupStatus").textContent =
-      "Backup file prepared. Keep it somewhere safe.";
-  } catch (error) {
-    alert("Could not prepare the backup file.");
+    document.getElementById("backupStatus").textContent=
+      "Basket backup prepared. Keep the downloaded file safe.";
+  }catch(error){
+    alert("Could not prepare the backup.");
   }
 }
 
-function restoreCartBackup(event) {
-  const file = event.target.files && event.target.files[0];
-  event.target.value = "";
+function restoreCartBackup(event){
+  const file=event.target.files&&event.target.files[0];
+  event.target.value="";
+  if(!file)return;
 
-  if (!file) return;
-
-  if (file.size > 50000) {
-    alert("That file is too large to be a valid HACORA basket backup.");
+  if(file.size>50000){
+    alert("The selected file is too large.");
     return;
   }
 
-  const reader = new FileReader();
+  const reader=new FileReader();
 
-  reader.onload = () => {
-    try {
-      const backup = JSON.parse(reader.result);
+  reader.onload=()=>{
+    try{
+      const backup=JSON.parse(reader.result);
 
-      if (
-        !backup ||
-        backup.app !== "HACORA" ||
-        backup.backupVersion !== 1 ||
-        !Array.isArray(backup.items)
-      ) {
+      if(
+        !backup||
+        backup.app!=="HACORA"||
+        backup.backupVersion!==1||
+        !Array.isArray(backup.items)||
+        backup.items.length>products.length
+      ){
         throw new Error("Invalid backup");
       }
 
-      if (backup.items.length > products.length) {
-        throw new Error("Too many products");
-      }
+      const restored=[];
+      const seen=new Set();
 
-      const restored = [];
-      const seen = new Set();
+      backup.items.forEach(item=>{
+        const product=products.find(p=>p.id===item.id);
 
-      backup.items.forEach(item => {
-        const product = products.find(p => p.id === item.id);
-
-        if (
-          product &&
-          Number.isInteger(item.quantity) &&
-          item.quantity > 0 &&
-          item.quantity <= 99 &&
+        if(
+          product&&
+          Number.isInteger(item.quantity)&&
+          item.quantity>0&&
+          item.quantity<=99&&
           !seen.has(item.id)
-        ) {
+        ){
           restored.push({...product,quantity:item.quantity});
           seen.add(item.id);
         }
       });
 
-      if (backup.items.length > 0 && restored.length === 0) {
+      if(backup.items.length>0&&restored.length===0){
         throw new Error("No valid products");
       }
 
-      if (!confirm(
-        "Restore this backup and replace the basket currently on this device?"
-      )) {
-        return;
-      }
+      if(!confirm(
+        "Restore this backup and replace your current basket?"
+      ))return;
 
-      const previousCart = cart;
-      cart = restored;
+      const previous=cart;
+      cart=restored;
 
-      if (!saveCart()) {
-        cart = previousCart;
-        alert("Restore could not be saved. Your previous basket has been kept.");
+      if(!saveCart()){
+        cart=previous;
+        alert("Could not save the restored basket.");
         updateCart();
         return;
       }
 
       updateCart();
-
-      document.getElementById("backupStatus").textContent =
-        "Basket successfully restored from your backup.";
-
+      document.getElementById("backupStatus").textContent=
+        "Basket successfully restored.";
       showCart();
 
-    } catch (error) {
-      alert(
-        "HACORA could not restore this file. Please select a valid HACORA backup."
-      );
+    }catch(error){
+      alert("Invalid HACORA backup file.");
     }
   };
 
-  reader.onerror = () => {
-    alert("The backup file could not be read.");
-  };
-
+  reader.onerror=()=>alert("Could not read the selected file.");
   reader.readAsText(file);
 }
 
-function clearCartSafely() {
-  if (cart.length === 0) {
+function clearCartSafely(){
+  if(cart.length===0){
     alert("Your basket is already empty.");
     return;
   }
 
-  if (!confirm(
-    "Are you sure you want to clear your entire basket? You can only recover it if you have a backup."
-  )) {
-    return;
-  }
+  if(!confirm(
+    "Clear your entire basket? Recovery requires a saved backup."
+  ))return;
 
-  const previousCart = cart;
-  cart = [];
+  const previous=cart;
+  cart=[];
 
-  if (!saveCart()) {
-    cart = previousCart;
-    alert("Could not clear the saved basket. Your previous basket was kept.");
+  if(!saveCart()){
+    cart=previous;
+    alert("Could not clear the saved basket.");
     updateCart();
     return;
   }
 
   updateCart();
-
-  document.getElementById("backupStatus").textContent =
-    "Basket cleared. Your separate backup files are not affected.";
+  document.getElementById("backupStatus").textContent=
+    "Basket cleared. Downloaded backups remain unaffected.";
 }
 
-function showCart() {
+function showCart(){
   document.getElementById("basket").scrollIntoView({
     behavior:"smooth"
   });
 }
 
-function shippingNotice() {
+function shippingNotice(){
   alert(
-    "Shipping is not connected yet. A verified quote must be obtained for the selected products and destination."
+    "Live shipping is not connected. A verified delivery quotation is required."
   );
 }
 
-function runStoreCheck() {
+function runStoreCheck(){
   checks++;
+  document.getElementById("productChecks").textContent=products.length;
 
-  const basketCount = cart.reduce((sum,p) => sum+p.quantity,0);
+  const quantity=cart.reduce((sum,p)=>sum+p.quantity,0);
 
-  document.getElementById("productChecks").textContent = checks;
-
-  document.getElementById("aiResult").innerHTML = `
+  document.getElementById("aiResult").innerHTML=`
     <strong style="color:#E4C98D">Store check complete.</strong><br>
-    Demo catalogue: ${products.length} products.<br>
-    Basket quantity: ${basketCount}.<br>
-    Shopping calculations: Working.<br>
-    Basket backup: Available.<br>
-    Basket restore: Available.<br>
-    Supplier connection: Not connected.<br>
-    Live payment verification: Not connected.<br>
-    Live shipping: Not connected.<br><br>
-    <strong>Next requirement:</strong>
-    Connect verified supplier data and secure backend services.
+    Catalogue products: ${products.length}<br>
+    Basket quantity: ${quantity}<br>
+    Search and filters: Available<br>
+    Basket calculations: Available<br>
+    Backup and restoration: Available<br>
+    Supplier integration: Not connected<br>
+    Live shipping: Not connected<br>
+    Payment verification: Not connected
   `;
 }
 
@@ -772,11 +780,11 @@ updateCart();
 </script>
 
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load",() => {
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
     navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("HACORA offline protection ready"))
-      .catch(error => console.error("Offline setup:",error));
+      .then(()=>console.log("HACORA offline support registered"))
+      .catch(error=>console.error(error));
   });
 }
 </script>
