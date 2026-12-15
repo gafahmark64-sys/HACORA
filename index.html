@@ -195,6 +195,17 @@ footer {
   border-top:1px solid var(--gold);
   font-size:13px;
 }
+.safety-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:12px 0;
+}
+.safety-actions button {flex:1 1 145px}
+button:focus-visible,a:focus-visible,input:focus-visible {
+  outline:2px solid var(--gold2);
+  outline-offset:3px;
+}
 </style>
 </head>
 
@@ -248,19 +259,56 @@ footer {
 
 <section class="section" id="basket">
   <h2>Your Shopping Basket</h2>
+
   <div class="panel">
     <div id="cartItems">Your basket is empty.</div>
+
     <div class="row">
       <strong>Subtotal:</strong>
       <strong id="subtotal">GH₵0.00</strong>
     </div>
+
     <p class="small">
       Delivery is not included. A real shipping quote must be confirmed
       for your destination before checkout.
     </p>
+
     <button class="gold-btn" onclick="shippingNotice()">
       Check Delivery Requirements
     </button>
+  </div>
+
+  <div class="panel">
+    <h3>Basket Safety</h3>
+    <p class="small">
+      Download a backup of your basket so you can restore it if
+      browser storage is lost or cleared.
+    </p>
+
+    <div class="safety-actions">
+      <button class="gold-btn" onclick="downloadCartBackup()">
+        Download Basket Backup
+      </button>
+
+      <button class="outline-btn"
+        onclick="document.getElementById('restoreCartFile').click()">
+        Restore Basket
+      </button>
+
+      <button class="outline-btn" onclick="clearCartSafely()">
+        Clear Basket
+      </button>
+    </div>
+
+    <input id="restoreCartFile"
+      type="file"
+      accept=".json,application/json"
+      style="display:none"
+      onchange="restoreCartBackup(event)">
+
+    <p id="backupStatus" class="small" role="status" aria-live="polite">
+      Your basket is saved in this browser. Keep a separate backup too.
+    </p>
   </div>
 </section>
 
@@ -280,16 +328,19 @@ footer {
       <strong id="productChecks">0</strong>
       <span class="small">Demo checks performed</span>
     </div>
+
     <div class="stat">
       Orders
       <strong>0</strong>
       <span class="small">No live orders connected</span>
     </div>
+
     <div class="stat">
       Shipping
       <strong>Pending</strong>
       <span class="small">Supplier/carrier connection required</span>
     </div>
+
     <div class="stat">
       Payments
       <strong>Not connected</strong>
@@ -300,9 +351,11 @@ footer {
   <div class="panel">
     <h3>AI Operations Centre</h3>
     <p class="small">Run a basic demonstration check of the storefront.</p>
+
     <button class="gold-btn" onclick="runStoreCheck()">
       Run Store Check
     </button>
+
     <div id="aiResult" class="small" style="margin-top:15px">
       Waiting for a check.
     </div>
@@ -365,70 +418,33 @@ footer {
 
 <script>
 const products = [
-  {
-    id:1,
-    name:"Everyday Desk Organiser",
-    price:85,
-    category:"Home",
-    icon:"▦"
-  },
-  {
-    id:2,
-    name:"Compact LED Desk Light",
-    price:120,
-    category:"Technology",
-    icon:"◉"
-  },
-  {
-    id:3,
-    name:"Reusable Travel Bottle",
-    price:65,
-    category:"Lifestyle",
-    icon:"♧"
-  },
-  {
-    id:4,
-    name:"Wireless Charging Stand",
-    price:145,
-    category:"Technology",
-    icon:"▤"
-  },
-  {
-    id:5,
-    name:"Minimal Storage Basket",
-    price:95,
-    category:"Home",
-    icon:"▧"
-  },
-  {
-    id:6,
-    name:"Travel Essentials Pouch",
-    price:55,
-    category:"Lifestyle",
-    icon:"▣"
-  }
+  {id:1,name:"Everyday Desk Organiser",price:85,category:"Home",icon:"▦"},
+  {id:2,name:"Compact LED Desk Light",price:120,category:"Technology",icon:"◉"},
+  {id:3,name:"Reusable Travel Bottle",price:65,category:"Lifestyle",icon:"♧"},
+  {id:4,name:"Wireless Charging Stand",price:145,category:"Technology",icon:"▤"},
+  {id:5,name:"Minimal Storage Basket",price:95,category:"Home",icon:"▧"},
+  {id:6,name:"Travel Essentials Pouch",price:55,category:"Lifestyle",icon:"▣"}
 ];
 
-/* Load the saved basket safely */
+const CART_KEY = "hacora_cart_v1";
+
 function loadSavedCart() {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem("hacora_cart_v1") || "[]"
-    );
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
 
     if (!Array.isArray(saved)) return [];
 
     return saved.filter(item =>
       products.some(product => product.id === item.id) &&
       Number.isInteger(item.quantity) &&
-      item.quantity > 0
+      item.quantity > 0 &&
+      item.quantity <= 99
     ).map(item => {
       const product = products.find(p => p.id === item.id);
-      return {...product, quantity:item.quantity};
+      return {...product,quantity:item.quantity};
     });
-
   } catch (error) {
-    console.warn("Could not load saved basket:", error);
+    console.warn("Could not load basket:",error);
     return [];
   }
 }
@@ -439,12 +455,11 @@ let checks = 0;
 
 function saveCart() {
   try {
-    localStorage.setItem(
-      "hacora_cart_v1",
-      JSON.stringify(cart)
-    );
+    localStorage.setItem(CART_KEY,JSON.stringify(cart));
+    return true;
   } catch (error) {
-    console.warn("Could not save basket:", error);
+    console.error("Basket could not be saved:",error);
+    return false;
   }
 }
 
@@ -466,6 +481,7 @@ function renderProducts() {
             <div>Supplier photo pending verification</div>
           </div>
         </div>
+
         <div class="product-info">
           <h3>${p.name}</h3>
           <div class="price">GH₵${p.price.toFixed(2)}</div>
@@ -498,6 +514,10 @@ function addToCart(id) {
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
+    if (existing.quantity >= 99) {
+      alert("Maximum quantity reached.");
+      return;
+    }
     existing.quantity++;
   } else {
     cart.push({...product,quantity:1});
@@ -510,6 +530,11 @@ function changeQuantity(id,amount) {
   const item = cart.find(p => p.id === id);
   if (!item) return;
 
+  if (amount > 0 && item.quantity >= 99) {
+    alert("Maximum quantity reached.");
+    return;
+  }
+
   item.quantity += amount;
 
   if (item.quantity <= 0) {
@@ -520,15 +545,12 @@ function changeQuantity(id,amount) {
 }
 
 function updateCart() {
-  /* Save every basket update */
-  saveCart();
+  const saved = saveCart();
 
   const count = cart.reduce((sum,p) => sum + p.quantity,0);
-  const total = cart.reduce((sum,p) =>
-    sum + p.price * p.quantity,0);
+  const total = cart.reduce((sum,p) => sum + p.price*p.quantity,0);
 
   document.getElementById("basketCount").textContent = count;
-
   document.getElementById("subtotal").textContent =
     "GH₵" + total.toFixed(2);
 
@@ -539,6 +561,7 @@ function updateCart() {
           <strong>${p.name}</strong>
           <strong>GH₵${(p.price*p.quantity).toFixed(2)}</strong>
         </div>
+
         <div class="row">
           <span class="small">Quantity: ${p.quantity}</span>
           <div>
@@ -550,6 +573,164 @@ function updateCart() {
         </div>
       </div>
     `).join("") : "Your basket is empty.";
+
+  if (!saved) {
+    document.getElementById("backupStatus").textContent =
+      "Warning: Browser storage could not save your latest basket change. Download a backup if possible.";
+  }
+}
+
+function downloadCartBackup() {
+  const backup = {
+    app:"HACORA",
+    backupVersion:1,
+    createdAt:new Date().toISOString(),
+    items:cart.map(item => ({
+      id:item.id,
+      quantity:item.quantity
+    }))
+  };
+
+  try {
+    const blob = new Blob(
+      [JSON.stringify(backup,null,2)],
+      {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "hacora-basket-backup.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+
+    document.getElementById("backupStatus").textContent =
+      "Backup file prepared. Keep it somewhere safe.";
+  } catch (error) {
+    alert("Could not prepare the backup file.");
+  }
+}
+
+function restoreCartBackup(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = "";
+
+  if (!file) return;
+
+  if (file.size > 50000) {
+    alert("That file is too large to be a valid HACORA basket backup.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const backup = JSON.parse(reader.result);
+
+      if (
+        !backup ||
+        backup.app !== "HACORA" ||
+        backup.backupVersion !== 1 ||
+        !Array.isArray(backup.items)
+      ) {
+        throw new Error("Invalid backup");
+      }
+
+      if (backup.items.length > products.length) {
+        throw new Error("Too many products");
+      }
+
+      const restored = [];
+      const seen = new Set();
+
+      backup.items.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+
+        if (
+          product &&
+          Number.isInteger(item.quantity) &&
+          item.quantity > 0 &&
+          item.quantity <= 99 &&
+          !seen.has(item.id)
+        ) {
+          restored.push({...product,quantity:item.quantity});
+          seen.add(item.id);
+        }
+      });
+
+      if (backup.items.length > 0 && restored.length === 0) {
+        throw new Error("No valid products");
+      }
+
+      if (!confirm(
+        "Restore this backup and replace the basket currently on this device?"
+      )) {
+        return;
+      }
+
+      const previousCart = cart;
+      cart = restored;
+
+      if (!saveCart()) {
+        cart = previousCart;
+        alert("Restore could not be saved. Your previous basket has been kept.");
+        updateCart();
+        return;
+      }
+
+      updateCart();
+
+      document.getElementById("backupStatus").textContent =
+        "Basket successfully restored from your backup.";
+
+      showCart();
+
+    } catch (error) {
+      alert(
+        "HACORA could not restore this file. Please select a valid HACORA backup."
+      );
+    }
+  };
+
+  reader.onerror = () => {
+    alert("The backup file could not be read.");
+  };
+
+  reader.readAsText(file);
+}
+
+function clearCartSafely() {
+  if (cart.length === 0) {
+    alert("Your basket is already empty.");
+    return;
+  }
+
+  if (!confirm(
+    "Are you sure you want to clear your entire basket? You can only recover it if you have a backup."
+  )) {
+    return;
+  }
+
+  const previousCart = cart;
+  cart = [];
+
+  if (!saveCart()) {
+    cart = previousCart;
+    alert("Could not clear the saved basket. Your previous basket was kept.");
+    updateCart();
+    return;
+  }
+
+  updateCart();
+
+  document.getElementById("backupStatus").textContent =
+    "Basket cleared. Your separate backup files are not affected.";
 }
 
 function showCart() {
@@ -567,17 +748,17 @@ function shippingNotice() {
 function runStoreCheck() {
   checks++;
 
-  const totalProducts = products.length;
-  const basketCount = cart.reduce((sum,p) => sum + p.quantity,0);
+  const basketCount = cart.reduce((sum,p) => sum+p.quantity,0);
 
   document.getElementById("productChecks").textContent = checks;
 
   document.getElementById("aiResult").innerHTML = `
     <strong style="color:#E4C98D">Store check complete.</strong><br>
-    Demo catalogue: ${totalProducts} products.<br>
+    Demo catalogue: ${products.length} products.<br>
     Basket quantity: ${basketCount}.<br>
     Shopping calculations: Working.<br>
-    Basket saving: Browser storage enabled.<br>
+    Basket backup: Available.<br>
+    Basket restore: Available.<br>
     Supplier connection: Not connected.<br>
     Live payment verification: Not connected.<br>
     Live shipping: Not connected.<br><br>
@@ -586,17 +767,16 @@ function runStoreCheck() {
   `;
 }
 
-/* Display products and restore the saved basket */
 renderProducts();
 updateCart();
 </script>
 
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
+  window.addEventListener("load",() => {
     navigator.serviceWorker.register("./service-worker.js")
       .then(() => console.log("HACORA offline protection ready"))
-      .catch(error => console.error("Offline setup:", error));
+      .catch(error => console.error("Offline setup:",error));
   });
 }
 </script>
