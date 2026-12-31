@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -149,7 +150,7 @@ a { color: #e4c77f; }
 <nav>
 <a href="#">Shop</a>
 <a href="#services">Services</a>
-<a href="#cart">Basket (<span id="n">0</span>)</a>
+<a href="#cart">Cart (<span id="n">0</span>)</a>
 <a href="#orders">My orders</a>
 <a href="#account">Account</a>
 </nav>
@@ -174,7 +175,7 @@ function save(){try{localStorage.setItem('hacora2027_cart',JSON.stringify(cart))
 function say(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>m.style.display='none',5000)}
 const wa=(text,label)=>WHATSAPP?`<a class="btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}">${label}</a>`:'<p>WhatsApp support is not set up yet.</p>';
 const pic=p=>/^https:\/\//.test(p.image_url||'')?`<img class="pic" src="${esc(p.image_url)}" alt="${esc(p.name)}">`:'<div class="pic">Photo coming soon</div>';
-const card=p=>`<article class="card"><a href="#p/${p.id}">${pic(p)}<h3>${esc(p.name)}</h3><small>${esc((p.description||'').slice(0,60))}</small></a><div><b>${cedi(p.price)}</b><br><small>Available</small></div><button data-add="${p.id}">Add to basket</button></article>`;
+const card=p=>`<article class="card"><a href="#p/${p.id}">${pic(p)}<h3>${esc(p.name)}</h3><small>${esc((p.description||'').slice(0,60))}</small></a><div><b>${cedi(p.price)}</b><br><small>Available</small></div><button data-add="${p.id}">Add to cart</button></article>`;
 async function load(){
  const [a,b,c]=await Promise.all([db.from('store_settings').select('*').single(),db.from('products').select('*').eq('is_active',true).order('name'),db.from('categories').select('*').order('name')]);
  if(a.error||b.error||c.error)throw a.error||b.error||c.error;
@@ -189,7 +190,7 @@ async function render(){
  const [r,id]=location.hash.slice(1).split('/'),app=$('#app');save();
  if(r==='p'){
  const p=products.find(x=>x.id===id);
- app.innerHTML=p?`<div style="max-width:420px;margin:auto">${pic(p)}<h1>${esc(p.name)}</h1><h2>${cedi(p.price)}</h2><p>${esc(p.description)}</p><button data-add="${p.id}">Add to basket</button>${wa('Question about '+p.name,'Ask on WhatsApp')}</div>`:'<p>This product is not available.</p>'
+ app.innerHTML=p?`<div style="max-width:420px;margin:auto">${pic(p)}<h1>${esc(p.name)}</h1><h2>${cedi(p.price)}</h2><p>${esc(p.description)}</p><button data-add="${p.id}">Add to cart</button>${wa('Question about '+p.name,'Ask on WhatsApp')}</div>`:'<p>This product is not available.</p>'
  }
  else if(r==='info'){
  const t={about:'About and contact',delivery:'Delivery',refunds:'Refunds',privacy:'Privacy',terms:'Terms'};
@@ -200,7 +201,7 @@ async function render(){
  }
  else if(r==='cart'){
  const rows=Object.entries(cart).map(([i,n])=>{const p=products.find(x=>x.id===i);return `<div class="row">${p?esc(p.name)+' — '+cedi(p.price*n):'An item that is no longer available'}<div class="qty"><button data-q="${esc(i)}" data-d="-1" aria-label="Less">−</button>${n} <button data-q="${esc(i)}" data-d="1" aria-label="More">+</button></div></div>`}).join('');
- app.innerHTML=`<h1>Your basket</h1>${rows?rows+`<h3>Subtotal ${cedi(total())}</h3><p>Delivery is quoted after you order. You pay nothing until you accept the full total.</p>`+(user?'<form id="checkout"><input name="phone" type="tel" placeholder="Phone number" required><textarea name="address" placeholder="Delivery address" required></textarea><button>Place order</button></form>':'<a class="btn" href="#account">Log in to check out</a>'):'<p>Your basket is empty. <a href="#">Browse the shop</a>.</p>'}`
+ app.innerHTML=`<h1>Your cart</h1>${rows?rows+`<h3>Subtotal ${cedi(total())}</h3><p>Delivery is quoted after you order. You pay nothing until you accept the full total.</p>`+(user?'<form id="checkout"><input name="phone" type="tel" placeholder="Phone number" required><textarea name="address" placeholder="Delivery address" required></textarea><button>Place order</button></form>':'<a class="btn" href="#account">Log in to check out</a>'):'<p>Your cart is empty. <a href="#">Browse the shop</a>.</p>'}`
  }
  else if(r==='account'){
  app.innerHTML=user?`<h1>Your account</h1><p>${esc(user.email)}</p><button id="out">Log out</button>`:'<h1>Log in or register</h1><form id="auth"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="8" placeholder="Password (8 or more characters)" required><button value="in">Log in</button><button value="up">Create account</button><button type="button" id="forgot">Forgot password?</button></form>'
@@ -222,7 +223,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.add){cart[d.add]=Math.min(99,(cart[d.add]||0)+1);save();say('Added to basket')}
+ if(d.add){cart[d.add]=Math.min(99,(cart[d.add]||0)+1);save();say('Added to cart')}
  if(d.q){const n=Math.min(99,(cart[d.q]||0)+ +d.d);n>0?cart[d.q]=n:delete cart[d.q];render()}
  if(d.accept){b.disabled=true;const {error}=await db.rpc('accept_quote',{p_order:d.accept,p_total:d.total});say(error?error.message:'Total accepted. We will contact you about payment.');render()}
  if(b.id==='forgot'){const m=$('[name=email]').value;if(!m)return say('Enter your email first.');const {error}=await db.auth.resetPasswordForEmail(m,{redirectTo:location.origin+location.pathname});say(error?error.message:'If that email has an account, a reset link is on its way.')}
@@ -242,7 +243,7 @@ document.addEventListener('submit',async e=>{
   }
   else{
    const shown=total();await load();
-   if(Object.keys(cart).some(i=>!products.some(p=>p.id===i))||total()!==shown){render();throw new Error('A price or product changed. Check your basket and order again.')}
+   if(Object.keys(cart).some(i=>!products.some(p=>p.id===i))||total()!==shown){render();throw new Error('A price or product changed. Check your cart and order again.')}
    const ok=r=>{if(r.error)throw r.error;return r.data};
    ok(await db.from('carts').upsert({user_id:user.id},{onConflict:'user_id',ignoreDuplicates:true}));
    const c=ok(await db.from('carts').select('id').eq('user_id',user.id).single());
